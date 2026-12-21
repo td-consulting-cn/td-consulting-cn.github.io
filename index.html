@@ -35,6 +35,10 @@ a{color:inherit;text-decoration:none}
 .links span{opacity:.92}
 .right{margin-left:auto;display:flex;align-items:center}
 .login{font-size:14px;font-weight:500;padding:0 14px}
+.lang-switch{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:0 10px;color:var(--ink-2)}
+.lang-switch button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;opacity:.42;padding:2px}
+.lang-switch button.on{opacity:1;color:var(--ink)}
+.lang-switch span{opacity:.22}
 .navcta{width:42px;height:42px;overflow:hidden;border-radius:999px;margin-left:-42px;transform:scale(0);transform-origin:100% 50%;transition:transform .35s var(--ease),width .65s var(--ease) .22s,margin .35s var(--ease)}
 .navcta .btn{width:142px}
 .navcta .btn>span.lbl{opacity:0;transition:opacity .4s .45s}
@@ -92,6 +96,7 @@ main{position:relative;z-index:1}
   .nav{height:54px;top:12px}
   .nav.on .navcta{margin-left:8px}
   .login{padding:0 6px}
+  .lang-switch{padding:0 4px;font-size:11px;gap:3px}
   .hero h1{top:17vh;font-size:7.4vw;white-space:normal}
   .statement p{white-space:normal;font-size:23px;max-width:15em}
   .statement p br{display:none}
@@ -390,7 +395,9 @@ body.dx-open{overflow:hidden}
   </div>
   <nav class="links"><a href="#ai-native">AI原生</a><a href="#ai-native">AI重塑</a><a href="#method">咨询方法</a><a href="#industries">行业方案</a><a href="#about">关于我们</a><a href="#diagnosis">AI诊断</a></nav>
   <div class="right">
-    <span class="login">中文</span>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" class="on">中文</button><span>/</span><button type="button" data-lang="en">EN</button>
+    </div>
     <div class="navcta"><button class="btn" type="button" data-dx-open><span class="lbl">预约咨询</span><span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
   </div>
 </header>
@@ -574,6 +581,154 @@ body.dx-open{overflow:hidden}
 </div>
 
 <script>
+var LANG = 'zh';
+try {
+  var langParam = new URLSearchParams(location.search).get('lang');
+  LANG = (langParam || localStorage.getItem('td-lang') || 'zh') === 'en' ? 'en' : 'zh';
+} catch (e) { LANG = 'zh'; }
+function tr(zh, en) { return LANG === 'en' ? en : zh; }
+
+function setTexts(selector, values) {
+  var nodes = document.querySelectorAll(selector);
+  for (var i = 0; i < nodes.length && i < values.length; i++) nodes[i].textContent = values[i];
+}
+function setHTMLs(selector, values) {
+  var nodes = document.querySelectorAll(selector);
+  for (var i = 0; i < nodes.length && i < values.length; i++) nodes[i].innerHTML = values[i];
+}
+function setAttr(selector, attr, value) {
+  var nodes = document.querySelectorAll(selector);
+  for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute(attr, value);
+}
+function setFirstText(selector, value) {
+  var node = document.querySelector(selector);
+  if (node && node.firstChild && node.firstChild.nodeType === 3) node.firstChild.nodeValue = value;
+}
+function applyEnglishStatic() {
+  document.documentElement.lang = 'en';
+  document.title = 'TD Consulting | AI Diagnostic Pod';
+  var brand = document.querySelector('.brand');
+  if (brand && brand.lastChild && brand.lastChild.nodeType === 3) brand.lastChild.nodeValue = ' TD Consulting';
+  setTexts('.links a', ['AI Native', 'AI Transformation', 'Method', 'Industries', 'About', 'AI Diagnosis']);
+  var lbl = document.querySelector('.navcta .lbl');
+  if (lbl) lbl.textContent = 'Book a consultation';
+  var h1 = document.getElementById('h1');
+  if (h1) h1.innerHTML = 'Make <span class="hl">AI</span> a native<br>enterprise capability';
+  var trust = document.querySelector('.trust');
+  if (trust) trust.textContent = 'TD Consulting · AI-native and AI-transformation IT consulting';
+  var kicker = document.querySelector('.dx-hero-kicker');
+  if (kicker && kicker.lastChild && kicker.lastChild.nodeType === 3) kicker.lastChild.nodeValue = ' TD AI Diagnostic Pod · See the problem before the proposal';
+  var heroInput = document.getElementById('dxHeroInput');
+  if (heroInput) heroInput.placeholder = 'Describe a business pain point, e.g. slow sourcing cycles and fragmented supplier data';
+  setAttr('#dxHeroUpload', 'title', 'Upload enterprise knowledge files');
+  setAttr('#dxHeroUpload', 'aria-label', 'Upload enterprise knowledge files');
+  setAttr('#dxDrop', 'aria-label', 'Upload enterprise knowledge files');
+  setFirstText('#dxHeroStart', 'Start diagnosis ');
+  var hint = document.querySelector('.dx-hero-hint');
+  if (hint) hint.innerHTML = 'Supports PDF / Word / Excel / PPT / text · <b>Demo mode: no upload</b>';
+  setFirstText('.hero .btn.lg', 'Run an AI diagnosis');
+  setTexts('.lg-mark span', ['Strategy', 'Architecture', 'Data governance', 'AI agents', 'Process redesign', 'Organization enablement', 'Secure deployment', 'Continuous operations']);
+  var stmt = document.getElementById('stmt');
+  if (stmt) stmt.innerHTML = 'AI is not just a tool<br>It must become the foundation for decisions, processes, organization and technology<br>Make every judgment faster, every collaboration more accurate<br>And let the business keep evolving';
+  var h2 = document.getElementById('h2');
+  if (h2) h2.innerHTML = 'AI-native,<br>from the business itself';
+  var row = document.querySelector('.split .row');
+  if (row) {
+    var rowTitle = row.querySelector('h3');
+    var rowText = row.querySelector('p');
+    if (rowTitle) rowTitle.textContent = 'AI Transformation Consulting';
+    if (rowText) rowText.innerHTML = '<b>From strategy to execution, rebuild enterprise AI capability.</b> TD Consulting helps organizations move from scattered AI pilots to scalable, AI-native operations across strategy, data, agents, processes and organization.';
+  }
+  setTexts('#ship text', ['AI Native', 'Strategy', 'Data', 'Process', 'Organization', 'Architecture', 'Operations']);
+  setAttr('#ship', 'aria-label', 'AI-native enterprise capability map');
+  var diag = document.querySelector('#diagnosis');
+  if (diag) {
+    var dh2 = diag.querySelector('h2');
+    var dp = diag.querySelector('p');
+    if (dh2) dh2.innerHTML = 'Turn a consulting session<br>into a diagnostic experience.';
+    if (dp) dp.textContent = 'No requirements document needed. Describe a real pain point, or upload a desensitized process, policy or data file. The pod reconstructs process breakpoints, then proposes AI opportunities and a 90-day roadmap. The backend is powered by TD Flow Diagnostics Works.';
+    var dbtn = diag.querySelector('.dx-btn.primary');
+    if (dbtn && dbtn.firstChild && dbtn.firstChild.nodeType === 3) dbtn.firstChild.nodeValue = 'Launch AI Diagnostic Pod ';
+    setTexts('#diagnosis .dx-step-card h3', ['Describe a problem', 'See the breakpoints', 'Get a blueprint']);
+    setTexts('#diagnosis .dx-step-card p', ['Describe the current situation in one sentence, without jargon. You can also upload a file.', 'Identify roles, systems, metrics, approvals and exceptions, and turn a vague feeling into a structured discussion.', 'Get an AI opportunity matrix, a diagnostics blueprint and a 90-day roadmap, then book an expert review.']);
+  }
+  var footer = document.querySelectorAll('.dx-footer > div');
+  if (footer.length >= 3) {
+    footer[0].querySelector('b').textContent = 'TD Consulting';
+    footer[0].querySelector('p').textContent = 'Front door: TD AI Diagnostic Pod · Engine: TD Flow Diagnostics Works · Delivery: TD Transformation Factory';
+    setTexts('.dx-footer-links button', ['Terms', 'Privacy', 'Upload & confidentiality', 'IP & brand statement']);
+    footer[0].querySelector('.dx-footer-mark').textContent = 'TD, TD AI Diagnostic Pod, TD Flow Diagnostics Works and TD Transformation Factory are trademarks/identifiers of TD Consulting (subject to actual registration).';
+    footer[1].querySelector('b').textContent = 'Copyright';
+    var fp = footer[1].querySelectorAll('p');
+    if (fp[0]) fp[0].textContent = '© 2026 TD Consulting. All rights reserved.';
+    if (fp[1]) fp[1].textContent = 'No copying, modification, distribution, commercial use, reverse engineering or use for training similar products without prior written permission.';
+    footer[2].querySelector('b').textContent = 'Founder';
+    var fp2 = footer[2].querySelectorAll('p');
+    if (fp2[0]) fp2[0].textContent = 'Richard Chen · Founder';
+    if (fp2[2]) fp2[2].textContent = 'Legal entity information will be added before official launch; this is a preview.';
+  }
+  var headTitle = document.getElementById('dxHeadTitle');
+  if (headTitle) headTitle.textContent = 'TD AI Diagnostic Pod';
+  var status = document.querySelector('.dx-head-status');
+  if (status && status.lastChild && status.lastChild.nodeType === 3) status.lastChild.nodeValue = ' Local demo · files are not uploaded';
+  setAttr('#dxClose', 'aria-label', 'Close diagnostic pod');
+  setTexts('.dx-label', ['01 · Describe your problem', '02 · Upload enterprise knowledge (optional)', '03 · Industry scenario']);
+  var question = document.getElementById('dxQuestion');
+  if (question) question.placeholder = 'e.g. Sourcing takes too long, supplier data is fragmented, and approvals live in email.';
+  setTexts('.dx-chip', ['Slow sourcing cycles', 'Slow production incident response', 'Fragmented service knowledge', 'Cross-team process is unclear']);
+  var drop = document.querySelector('#dxDrop');
+  if (drop) {
+    var db = drop.querySelector('b');
+    var ds = drop.querySelector('small');
+    if (db) db.textContent = 'Drop a file, or click to choose';
+    if (ds) ds.textContent = 'PDF / DOCX / XLSX / PPTX / TXT / CSV / MD';
+  }
+  var consent = document.querySelector('.dx-consent span');
+  if (consent) consent.innerHTML = 'I confirm I have the right to upload these materials and agree to the <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>. Demo mode reads files locally and does not upload them. This consent is not a formal consulting contract; formal engagement requires a signed agreement.';
+  setTexts('#dxIndustry option', ['Auto-detect', 'Manufacturing / production', 'Consumer / retail', 'Pharma / life sciences', 'Energy / chemicals', 'Finance / professional services', 'Customer service / knowledge operations']);
+  setFirstText('#dxStart', 'Start AI diagnosis ');
+  var err = document.getElementById('dxError');
+  if (err) err.textContent = 'Please describe a problem, or upload at least one file.';
+  var privacy = document.querySelector('.dx-privacy');
+  if (privacy) privacy.innerHTML = '<b>Demo boundary:</b> this page is an offline simulation. Files are read locally in the browser and are not uploaded. Results are demo data and do not constitute a real enterprise diagnosis. The production version supports private deployment, desensitization and audit. See <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>.';
+  var idle = document.querySelector('#dxIdle');
+  if (idle) {
+    var ih2 = idle.querySelector('h2');
+    var ip = idle.querySelector('p');
+    if (ih2) ih2.innerHTML = 'One file.<br>See where transformation starts.';
+    if (ip) ip.textContent = 'The pod reconstructs who does what, where work gets stuck, which steps fit AI, and what to do first.';
+    setTexts('.dx-mini-tag', ['Process reconstruction', 'Breakpoint detection', 'Opportunity scoring', 'Blueprint generation']);
+  }
+  var runTitle = document.getElementById('dxRunTitle');
+  var runSub = document.getElementById('dxRunSub');
+  if (runTitle) runTitle.textContent = 'Reading business signals';
+  if (runSub) runSub.textContent = 'TD AI Diagnostic Pod · TD Flow Diagnostics Works rules engine (demo)';
+  var fab = document.querySelector('.dx-fab');
+  if (fab && fab.lastChild && fab.lastChild.nodeType === 3) fab.lastChild.nodeValue = ' AI Diagnosis';
+  var legalTitle = document.getElementById('dxLegalTitle');
+  if (legalTitle) legalTitle.textContent = 'TD Legal & Brand Statement';
+  var legalSmall = document.querySelector('.dx-legal-head small');
+  if (legalSmall) legalSmall.textContent = 'Template v1.1 · counsel review required before publication';
+  setAttr('#dxLegalClose', 'aria-label', 'Close');
+}
+if (LANG === 'en') applyEnglishStatic();
+
+document.addEventListener('click', function(event){
+  var btn = event.target.closest('[data-lang]');
+  if (!btn) return;
+  var next = btn.getAttribute('data-lang');
+  try { localStorage.setItem('td-lang', next); } catch (e) {}
+  var url = new URL(location.href);
+  url.searchParams.set('lang', next);
+  location.href = url.pathname + url.search + url.hash;
+});
+var langSwitch = document.getElementById('langSwitch');
+if (langSwitch) {
+  langSwitch.querySelectorAll('[data-lang]').forEach(function(btn){
+    btn.classList.toggle('on', btn.getAttribute('data-lang') === LANG);
+  });
+}
+
 function splitChars(el){
   const chars=[];
   (function walk(node,parent){
@@ -811,7 +966,127 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     }
   };
 
-  var STEPS = [
+  var SCENARIOS_EN = {
+    procurement: {
+      label: 'Sourcing and supplier collaboration',
+      kicker: 'SOURCE TO CONTRACT',
+      score: 46,
+      summary: 'From request to contract execution, breakpoints concentrate in supplier master data, serial quotation and comparison, and untraceable approval evidence. Fix the master data and comparison evidence chain before pursuing end-to-end automation.',
+      kpis: [
+        { v: '12.6 days', l: 'Average sourcing cycle', n: 'Demo baseline' },
+        { v: '23%', l: 'Duplicate supplier records', n: 'Demo sample' },
+        { v: '68%', l: 'Manual comparison work', n: 'Demo interviews' }
+      ],
+      pains: [
+        { t: 'Fragmented supplier master data', d: 'ERP, SRM and Excel use different definitions; duplicates and expired qualifications distort comparisons.', s: 86, tag: 'Data' },
+        { t: 'Serial sourcing and comparison', d: 'Requests, specifications, RFQs, comparisons and approvals run in sequence; urgent purchases bypass the process.', s: 78, tag: 'Process' },
+        { t: 'Approval evidence is untraceable', d: 'Comparison rationale and exceptions live in email and chat; the decision chain cannot be reconstructed in an audit.', s: 64, tag: 'Governance' }
+      ],
+      opps: [
+        { n: 'AI supplier master-data cleansing', impact: 84, effort: 32, d: 'Unify definitions first; highest ROI' },
+        { n: 'AI quotation and comparison assistant', impact: 78, effort: 54, d: 'Assist first; do not auto-award' },
+        { n: 'Sourcing process digital twin', impact: 68, effort: 46, d: 'Visualize exceptions and bottlenecks' }
+      ],
+      flow: ['Request', 'Sourcing', 'RFQ', 'Comparison', 'Approval', 'Contract', 'Delivery'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 days', t: 'Master data and process baseline', d: 'Unify supplier definitions and map the current process and exceptions.' },
+        { p: '31–60 days', t: 'Comparison assistant pilot', d: 'Pick one category; AI summarizes comparisons and flags anomalies.' },
+        { p: '61–90 days', t: 'Sourcing cockpit', d: 'Bring cycle time, exceptions and savings into management view.' },
+        { p: '90 days+', t: 'Scale by category', d: 'Replicate to more business units by category.' }
+      ]
+    },
+    production: {
+      label: 'Production incident response and quality loop',
+      kicker: 'ABNORMAL TO ROOT CAUSE',
+      score: 41,
+      summary: 'Too many alarms, slow root-cause analysis and experience trapped in individuals. Reduce alarm noise, build the root-cause chain, then let agents handle repetitive response and close an auditable quality loop.',
+      kpis: [
+        { v: '18.4 min', l: 'Average alarm acknowledgement', n: 'Demo baseline' },
+        { v: '37%', l: 'Duplicate or noisy alarms', n: 'Demo sample' },
+        { v: '52%', l: 'Root cause depends on veterans', n: 'Demo interviews' }
+      ],
+      pains: [
+        { t: 'Alarm noise hides real issues', d: 'DCS, SCADA, inspections and MES generate multiple alarm streams without unified deduplication or prioritization.', s: 84, tag: 'Data' },
+        { t: 'Root cause depends on experience', d: 'Symptoms, parameters, equipment and batch context are scattered; younger engineers struggle to reconstruct the chain.', s: 80, tag: 'Knowledge' },
+        { t: 'Response experience is not retained', d: 'Response happens over phone and radio; work orders close without structured review.', s: 67, tag: 'Organization' }
+      ],
+      opps: [
+        { n: 'Alarm noise reduction and triage', impact: 86, effort: 36, d: 'Reduce useless interruptions first' },
+        { n: 'Root-cause chain assistant', impact: 80, effort: 58, d: 'RAG plus parameter time series' },
+        { n: 'Response knowledge base', impact: 70, effort: 42, d: 'Structure veteran experience' }
+      ],
+      flow: ['Monitor', 'Alarm', 'Dispatch', 'Root cause', 'Respond', 'Verify', 'Archive'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 days', t: 'Alarm baseline', d: 'Unify alarm definitions and identify top noise sources.' },
+        { p: '31–60 days', t: 'Root-cause assistant pilot', d: 'Pick one line; combine parameters and knowledge retrieval.' },
+        { p: '61–90 days', t: 'Response loop', d: 'Connect work orders, sign-off and review in one chain.' },
+        { p: '90 days+', t: 'Replicate across lines', d: 'Replicate by asset or line into a standard package.' }
+      ]
+    },
+    service: {
+      label: 'Service knowledge collaboration and onboarding',
+      kicker: 'KNOWLEDGE TO SERVICE',
+      score: 52,
+      summary: 'Knowledge is scattered across documents, tickets and chat; new hires ask people and veterans rely on memory. Unify knowledge and ticket summaries first, then add assisted responses and QA instead of jumping to fully automated service.',
+      kpis: [
+        { v: '6.8 min', l: 'Average first response', n: 'Demo baseline' },
+        { v: '41%', l: 'Repeat questions', n: 'Demo sample' },
+        { v: '3.2 weeks', l: 'Time to work independently', n: 'Demo interviews' }
+      ],
+      pains: [
+        { t: 'Fragmented knowledge sources', d: 'FAQ, product docs, tickets and chat each have a different version; nobody knows which is current.', s: 82, tag: 'Knowledge' },
+        { t: 'Ticket escalation depends on people', d: 'Classification, summaries and escalation decisions rely on individual experience; context is lost across teams.', s: 74, tag: 'Process' },
+        { t: 'Onboarding is not repeatable', d: 'Coaching depends on mentors; scenario-based practice and feedback are missing.', s: 63, tag: 'Organization' }
+      ],
+      opps: [
+        { n: 'Unified knowledge assistant', impact: 84, effort: 34, d: 'Make answers findable first' },
+        { n: 'Ticket summary and classification', impact: 76, effort: 44, d: 'Reduce handoff loss' },
+        { n: 'New-hire practice coach', impact: 66, effort: 52, d: 'Scenario-based training' }
+      ],
+      flow: ['Inquiry', 'Classify', 'Search', 'Respond', 'Escalate', 'Follow up', 'Capture'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 days', t: 'Knowledge inventory', d: 'Build a source list and assign version owners.' },
+        { p: '31–60 days', t: 'Ticket summary pilot', d: 'Pick one product line; generate summaries and recommendations.' },
+        { p: '61–90 days', t: 'New-hire practice', d: 'Use real tickets for scenario practice.' },
+        { p: '90 days+', t: 'Service operations', d: 'Connect knowledge, tickets and QA into one chain.' }
+      ]
+    },
+    management: {
+      label: 'Cross-functional performance analysis and management cockpit',
+      kicker: 'PROCESS TO DECISION',
+      score: 38,
+      summary: 'Metric definitions differ, reports are assembled manually and issues surface late. Build a metric semantic layer and process mining first, then an analysis assistant so management sees one set of facts.',
+      kpis: [
+        { v: '9.5 days', l: 'Monthly analysis turnaround', n: 'Demo baseline' },
+        { v: '4', l: 'Definitions for the same metric', n: 'Demo sample' },
+        { v: '61%', l: 'Reporting time spent reconciling', n: 'Demo interviews' }
+      ],
+      pains: [
+        { t: 'Inconsistent metric definitions', d: 'Finance, business and regions use different definitions; meetings start with reconciliation instead of decisions.', s: 88, tag: 'Data' },
+        { t: 'Issues surface late', d: 'Reports are monthly; anomalies have already been happening in the process for a long time.', s: 76, tag: 'Process' },
+        { t: 'Analysis depends on individuals', d: 'A few people assemble Excel reports; the work cannot be reused.', s: 69, tag: 'Organization' }
+      ],
+      opps: [
+        { n: 'Metric semantic layer', impact: 88, effort: 40, d: 'Make the numbers trustworthy first' },
+        { n: 'Process-mining cockpit', impact: 78, effort: 56, d: 'See the real path' },
+        { n: 'Performance analysis assistant', impact: 70, effort: 48, d: 'Ask questions in natural language' }
+      ],
+      flow: ['Extract', 'Define', 'Analyze', 'Meeting', 'Decide', 'Track', 'Review'],
+      bad: 2,
+      roadmap: [
+        { p: '0–30 days', t: 'Metric inventory', d: 'Build a metric dictionary and assign owners.' },
+        { p: '31–60 days', t: 'Process mining', d: 'Pick one core process and see the real path.' },
+        { p: '61–90 days', t: 'Cockpit pilot', d: 'Let exceptions surface proactively.' },
+        { p: '90 days+', t: 'Operating review', d: 'Run meetings on one set of facts.' }
+      ]
+    }
+  };
+  if (LANG === 'en') SCENARIOS = SCENARIOS_EN;
+
+  var STEPS_ZH = [
     { t: '读取输入', d: '问题描述、文件元数据、行业上下文', log: '已接收业务信号，建立诊断会话' },
     { t: '脱敏与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感字段按演示规则遮蔽' },
     { t: '流程还原', d: '抽取步骤、审批、例外与瓶颈', log: '流程路径还原完成，发现串行与例外节点' },
@@ -819,6 +1094,15 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     { t: '生成蓝图', d: '流程诊断工厂 输出步骤/Agent/数据产品', log: '蓝图生成完成，等待专家校准' },
     { t: '形成报告', d: '汇总断点、机会与 90 天路线', log: '诊断摘要已生成，可导出或预约解读' }
   ];
+  var STEPS_EN = [
+    { t: 'Read input', d: 'Problem statement, file metadata and industry context', log: 'Business signals received; diagnostic session created' },
+    { t: 'Desensitize and segment', d: 'Identify entities, roles, systems and metrics', log: 'Entity recognition complete; sensitive fields masked for demo' },
+    { t: 'Reconstruct process', d: 'Extract steps, approvals, exceptions and bottlenecks', log: 'Process path reconstructed; serial and exception nodes found' },
+    { t: 'Assess opportunities', d: 'Value × feasibility × data readiness', log: 'Opportunity scoring complete; priorities generated' },
+    { t: 'Generate blueprint', d: 'Diagnostics factory outputs steps, agents and data products', log: 'Blueprint complete; awaiting expert calibration' },
+    { t: 'Build report', d: 'Summarize breakpoints, opportunities and the 90-day roadmap', log: 'Diagnostic summary ready to export or review' }
+  ];
+  var STEPS = LANG === 'en' ? STEPS_EN : STEPS_ZH;
 
   function esc(value){
     return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch){
@@ -894,7 +1178,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   function uploadAllowed(){
     var box = $('#dxAgree');
     if (box && !box.checked) {
-      showToast('请先勾选上传授权与隐私提示');
+      showToast(tr('请先勾选上传授权与隐私提示', 'Please accept the upload and privacy notice first'));
       box.focus();
       return false;
     }
@@ -930,10 +1214,10 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   function detectScenario(){
     var text = (question.value + ' ' + state.fileText + ' ' + state.files.map(function(f){ return f.name; }).join(' ')).toLowerCase();
     var rules = [
-      { key: 'procurement', words: ['采购', '供应商', '寻源', '比价', '招投标', '合同', 'srm'] },
-      { key: 'production', words: ['生产', '产线', '设备', '质量', '告警', '根因', '工艺', 'mes', 'dcs'] },
-      { key: 'service', words: ['客服', '工单', '知识', '新人', '应答', '服务', 'faq'] },
-      { key: 'management', words: ['经营', '指标', '报表', '驾驶舱', '跨部门', '决策', '分析'] }
+      { key: 'procurement', words: ['采购', '供应商', '寻源', '比价', '招投标', '合同', 'srm', 'sourcing', 'procurement', 'supplier', 'rfq', 'quotation'] },
+      { key: 'production', words: ['生产', '产线', '设备', '质量', '告警', '根因', '工艺', 'mes', 'dcs', 'production', 'alarm', 'incident', 'root cause', 'quality', 'line'] },
+      { key: 'service', words: ['客服', '工单', '知识', '新人', '应答', '服务', 'faq', 'service', 'ticket', 'knowledge', 'onboarding', 'customer'] },
+      { key: 'management', words: ['经营', '指标', '报表', '驾驶舱', '跨部门', '决策', '分析', 'management', 'metric', 'report', 'cockpit', 'decision', 'analysis'] }
     ];
     for (var i = 0; i < rules.length; i++) {
       for (var j = 0; j < rules[i].words.length; j++) {
@@ -946,14 +1230,14 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
   function renderPipeline(){
     pipeline.innerHTML = STEPS.map(function(step, index){
-      return '<div class="dx-pipe-step" data-step="' + index + '"><div class="dx-pipe-num">' + String(index + 1).padStart(2, '0') + '</div><div><b>' + step.t + '</b><small>' + step.d + '</small></div><span class="dx-pipe-state">等待</span></div>';
+      return '<div class="dx-pipe-step" data-step="' + index + '"><div class="dx-pipe-num">' + String(index + 1).padStart(2, '0') + '</div><div><b>' + step.t + '</b><small>' + step.d + '</small></div><span class="dx-pipe-state">' + tr('等待', 'Waiting') + '</span></div>';
     }).join('');
   }
 
   function addLog(message, type){
     var line = document.createElement('div');
     line.className = type || '';
-    line.textContent = '[' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '] ' + message;
+    line.textContent = '[' + new Date().toLocaleTimeString(LANG === 'en' ? 'en-US' : 'zh-CN', { hour12: false }) + '] ' + message;
     logBox.appendChild(line);
     logBox.scrollTop = logBox.scrollHeight;
   }
@@ -965,7 +1249,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     if (state.files.length && !uploadAllowed()) return;
     hideError();
     await state.reading;
-    state.question = text || '（仅使用上传资料）';
+    state.question = text || tr('（仅使用上传资料）', '(Using uploaded files only)');
     state.scenario = detectScenario();
 
     stage.classList.remove('done');
@@ -976,8 +1260,8 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     state.step = 0;
     bar.style.width = '0%';
     pct.textContent = '0';
-    addLog('诊断会话已建立 · 场景识别：' + SCENARIOS[state.scenario].label);
-    addLog('演示模式：文件仅本地读取，不上传；结果为仿真输出。', 'warn');
+    addLog(tr('诊断会话已建立 · 场景识别：', 'Diagnostic session created · scenario: ') + SCENARIOS[state.scenario].label);
+    addLog(tr('演示模式：文件仅本地读取，不上传；结果为仿真输出。', 'Demo mode: files are read locally and not uploaded; results are simulated.'), 'warn');
     stage.scrollTop = 0;
 
     var speed = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 260 : 900;
@@ -989,7 +1273,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
         item.classList.toggle('on', i === index);
         item.classList.toggle('done', i < index);
         var status = $('.dx-pipe-state', item);
-        if (status) status.textContent = i < index ? '完成' : (i === index ? '处理中' : '等待');
+        if (status) status.textContent = i < index ? tr('完成', 'Done') : (i === index ? tr('处理中', 'Running') : tr('等待', 'Waiting'));
         if (status) status.classList.toggle('on', i === index);
       });
       var percent = Math.round((state.step / STEPS.length) * 100);
@@ -1015,7 +1299,8 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   }
 
   function buildReport(scenario, userQuestion, files){
-    var fileNames = files.length ? files.map(function(f){ return f.name; }).join('、') : '未上传文件';
+    var isEN = LANG === 'en';
+    var fileNames = files.length ? files.map(function(f){ return f.name; }).join(', ') : (isEN ? 'No file uploaded' : '未上传文件');
     var kpis = scenario.kpis.map(function(k){
       return '<div class="dx-kpi"><b>' + esc(k.v) + '</b><span>' + esc(k.l) + '</span><small>' + esc(k.n) + '</small></div>';
     }).join('');
@@ -1035,24 +1320,24 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       return '<div class="dx-road-item"><b>' + esc(item.p) + '</b><strong>' + esc(item.t) + '</strong><small>' + esc(item.d) + '</small></div>';
     }).join('');
     var oppList = scenario.opps.map(function(o){
-      return '<div class="dx-pain-item"><div class="dx-pain-top"><b>' + esc(o.n) + '</b><span class="dx-tag">价值 ' + o.impact + '</span></div><p>' + esc(o.d) + ' · 落地难度 ' + o.effort + '/100</p></div>';
+      return '<div class="dx-pain-item"><div class="dx-pain-top"><b>' + esc(o.n) + '</b><span class="dx-tag">' + (isEN ? 'Value ' : '价值 ') + o.impact + '</span></div><p>' + esc(o.d) + (isEN ? ' · Effort ' : ' · 落地难度 ') + o.effort + '/100</p></div>';
     }).join('');
 
     return '' +
       '<div class="dx-report-head">' +
-        '<div><div class="dx-report-kicker">DIAGNOSTIC OUTPUT · 仿真报告</div><h2>' + esc(scenario.label) + '</h2><p>' + esc(scenario.summary) + '</p></div>' +
-        '<div class="dx-score"><div class="dx-ring" style="--v:' + scenario.score + '"><span><b>' + scenario.score + '</b><small>/100</small></span></div><label>AI 转型成熟度 · 仿真</label></div>' +
+        '<div><div class="dx-report-kicker">' + (isEN ? 'DIAGNOSTIC OUTPUT · DEMO REPORT' : 'DIAGNOSTIC OUTPUT · 仿真报告') + '</div><h2>' + esc(scenario.label) + '</h2><p>' + esc(scenario.summary) + '</p></div>' +
+        '<div class="dx-score"><div class="dx-ring" style="--v:' + scenario.score + '"><span><b>' + scenario.score + '</b><small>/100</small></span></div><label>' + (isEN ? 'AI transformation maturity · demo' : 'AI 转型成熟度 · 仿真') + '</label></div>' +
       '</div>' +
       '<div class="dx-kpis">' + kpis + '</div>' +
       '<div class="dx-grid">' +
-        '<section class="dx-card"><h3>三个关键断点 <em>按影响排序</em></h3><div class="dx-pain">' + pains + '</div></section>' +
-        '<section class="dx-card"><h3>AI 机会矩阵 <em>价值 × 难度</em></h3><div class="dx-matrix"><span class="dx-axis-y">业务价值</span><span class="dx-axis-x">落地难度</span>' + dots + '</div><div class="dx-pain" style="margin-top:10px">' + oppList + '</div></section>' +
-        '<section class="dx-card"><h3>流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em></h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">演示输出：真实项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。</p></section>' +
-        '<section class="dx-card"><h3>90 天行动路线 <em>先易后难</em></h3><div class="dx-road">' + road + '</div></section>' +
+        '<section class="dx-card"><h3>' + (isEN ? 'Three critical breakpoints <em>ranked by impact</em>' : '三个关键断点 <em>按影响排序</em>') + '</h3><div class="dx-pain">' + pains + '</div></section>' +
+        '<section class="dx-card"><h3>' + (isEN ? 'AI opportunity matrix <em>value × effort</em>' : 'AI 机会矩阵 <em>价值 × 难度</em>') + '</h3><div class="dx-matrix"><span class="dx-axis-y">' + (isEN ? 'Business value' : '业务价值') + '</span><span class="dx-axis-x">' + (isEN ? 'Effort' : '落地难度') + '</span>' + dots + '</div><div class="dx-pain" style="margin-top:10px">' + oppList + '</div></section>' +
+        '<section class="dx-card"><h3>' + (isEN ? 'Flow diagnostics blueprint <em>current path · red is the bottleneck</em>' : '流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em>') + '</h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">' + (isEN ? 'Demo output. A real engagement would further generate steps, agents, tools, data products, evaluation cases and BPMN.' : '演示输出：真实项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。') + '</p></section>' +
+        '<section class="dx-card"><h3>' + (isEN ? '90-day action roadmap <em>quick wins first</em>' : '90 天行动路线 <em>先易后难</em>') + '</h3><div class="dx-road">' + road + '</div></section>' +
       '</div>' +
-      '<div class="dx-evidence"><b>证据与边界</b><p>输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。引擎：TD 业务痛点流程诊断工厂 规则诊断（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。</p></div>' +
-      '<div class="dx-actions"><button class="dx-btn primary" type="button" data-dx-action="appointment">预约专家解读 →</button><button class="dx-btn" type="button" data-dx-action="download">导出诊断摘要</button><button class="dx-btn" type="button" data-dx-action="copy">复制结论</button><button class="dx-btn" type="button" data-dx-action="reset">再诊断一次</button></div>' +
-      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">TD AI 诊断舱 · 由 TD 业务痛点流程诊断工厂 提供流程与本体引擎（国产化脱敏 · 演示）</p>';
+      '<div class="dx-evidence"><b>' + (isEN ? 'Evidence and boundaries' : '证据与边界') + '</b><p>' + (isEN ? 'Input: ' + esc(userQuestion) + '; files: ' + esc(fileNames) + '. Engine: TD Flow Diagnostics Works rules engine (demo). This report is a simulation for demonstrating the diagnostic experience and does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。引擎：TD 业务痛点流程诊断工厂 规则诊断（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。') + '</p></div>' +
+      '<div class="dx-actions"><button class="dx-btn primary" type="button" data-dx-action="appointment">' + (isEN ? 'Book an expert review →' : '预约专家解读 →') + '</button><button class="dx-btn" type="button" data-dx-action="download">' + (isEN ? 'Export summary' : '导出诊断摘要') + '</button><button class="dx-btn" type="button" data-dx-action="copy">' + (isEN ? 'Copy conclusions' : '复制结论') + '</button><button class="dx-btn" type="button" data-dx-action="reset">' + (isEN ? 'Run another diagnosis' : '再诊断一次') + '</button></div>' +
+      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">' + (isEN ? 'TD AI Diagnostic Pod · Flow and ontology engine by TD Flow Diagnostics Works (desensitized · demo)' : 'TD AI 诊断舱 · 由 TD 业务痛点流程诊断工厂 提供流程与本体引擎（国产化脱敏 · 演示）') + '</p>';
   }
 
   function bindReport(){
@@ -1061,7 +1346,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       btn.addEventListener('click', function(){
         var action = btn.getAttribute('data-dx-action');
         if (action === 'reset') { resetDiagnosis(true); return; }
-        if (action === 'appointment') { showToast('演示模式：正式版接入预约表单 / 企业微信 / 飞书。'); return; }
+        if (action === 'appointment') { showToast(tr('演示模式：正式版接入预约表单 / 企业微信 / 飞书。', 'Demo mode: the production version will connect to a booking form, WeCom or Feishu.')); return; }
         if (action === 'download') { downloadSummary(); return; }
         if (action === 'copy') { copySummary(); return; }
       });
@@ -1071,6 +1356,16 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   function summaryText(){
     if (!state.last) return '';
     var s = state.last.scenario;
+    if (LANG === 'en') {
+      return 'TD AI Diagnostic Pod · Demo Summary\n' +
+        'Scenario: ' + s.label + '\n' +
+        'Question: ' + state.last.question + '\n' +
+        'Maturity: ' + s.score + '/100 (demo)\n' +
+        'Key breakpoints: ' + s.pains.map(function(p){ return p.t; }).join('; ') + '\n' +
+        'AI opportunities: ' + s.opps.map(function(o){ return o.n + ' (value ' + o.impact + '/effort ' + o.effort + ')'; }).join('; ') + '\n' +
+        '90-day roadmap: ' + s.roadmap.map(function(r){ return r.p + ' ' + r.t; }).join(' → ') + '\n' +
+        'Boundary: demo data; not a real enterprise conclusion.\n';
+    }
     return 'TD AI 诊断舱 · 仿真诊断摘要\n' +
       '场景：' + s.label + '\n' +
       '问题：' + state.last.question + '\n' +
@@ -1085,13 +1380,13 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     var text = summaryText();
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ showToast('诊断摘要已复制'); }).catch(function(){ showToast('复制失败，请手动选择文本'); });
+      navigator.clipboard.writeText(text).then(function(){ showToast(tr('诊断摘要已复制', 'Summary copied')); }).catch(function(){ showToast(tr('复制失败，请手动选择文本', 'Copy failed; please select the text manually')); });
     } else {
       var area = document.createElement('textarea');
       area.value = text;
       document.body.appendChild(area);
       area.select();
-      try { document.execCommand('copy'); showToast('诊断摘要已复制'); } catch (e) { showToast('复制失败，请手动选择文本'); }
+      try { document.execCommand('copy'); showToast(tr('诊断摘要已复制', 'Summary copied')); } catch (e) { showToast(tr('复制失败，请手动选择文本', 'Copy failed; please select the text manually')); }
       document.body.removeChild(area);
     }
   }
@@ -1099,15 +1394,16 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   function downloadSummary(){
     if (!state.last) return;
     var s = state.last.scenario;
-    var html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>TD AI 诊断摘要</title><style>body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#0b1d3a;max-width:880px;margin:40px auto;padding:0 24px;line-height:1.65}h1{font-weight:500;letter-spacing:-.03em}h2{font-size:16px;margin-top:28px}small{color:#7d899d}.tag{display:inline-block;background:#eef3ff;color:#5b7cf0;border-radius:999px;padding:2px 8px;font-size:12px}li{margin:6px 0}.box{background:#f5f8ff;border:1px solid #e5ebf7;border-radius:12px;padding:14px 18px;margin:12px 0}</style><body>' +
-      '<div class="tag">TD AI 诊断舱 · 仿真摘要</div><h1>' + esc(s.label) + '</h1>' +
-      '<p><small>生成时间：' + esc(new Date().toLocaleString('zh-CN')) + ' · 输入：' + esc(state.last.question) + '</small></p>' +
-      '<h2>成熟度</h2><p><b>' + s.score + ' / 100</b>（仿真）</p>' +
-      '<h2>三个关键断点</h2><ul>' + s.pains.map(function(p){ return '<li><b>' + esc(p.t) + '</b>（' + esc(p.tag) + '）：' + esc(p.d) + '</li>'; }).join('') + '</ul>' +
-      '<h2>AI 机会</h2><ul>' + s.opps.map(function(o){ return '<li><b>' + esc(o.n) + '</b>：价值 ' + o.impact + ' / 难度 ' + o.effort + '。' + esc(o.d) + '</li>'; }).join('') + '</ul>' +
-      '<h2>90 天路线</h2><ul>' + s.roadmap.map(function(r){ return '<li><b>' + esc(r.p) + '</b> ' + esc(r.t) + '：' + esc(r.d) + '</li>'; }).join('') + '</ul>' +
-      '<div class="box"><b>边界：</b>本报告为离线演示的仿真输出，用于展示诊断体验，不构成对真实企业的结论。生产版需接入真实资料、专家校准与审计。</div>' +
-      '<p><small>TD AI 诊断舱 · TD 业务痛点流程诊断工厂 引擎（演示）</small></p></body></html>';
+    var en = LANG === 'en';
+    var html = '<!doctype html><html lang="' + (en ? 'en' : 'zh-CN') + '"><meta charset="utf-8"><title>' + (en ? 'TD AI Diagnostic Summary' : 'TD AI 诊断摘要') + '</title><style>body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#0b1d3a;max-width:880px;margin:40px auto;padding:0 24px;line-height:1.65}h1{font-weight:500;letter-spacing:-.03em}h2{font-size:16px;margin-top:28px}small{color:#7d899d}.tag{display:inline-block;background:#eef3ff;color:#5b7cf0;border-radius:999px;padding:2px 8px;font-size:12px}li{margin:6px 0}.box{background:#f5f8ff;border:1px solid #e5ebf7;border-radius:12px;padding:14px 18px;margin:12px 0}</style><body>' +
+      '<div class="tag">' + (en ? 'TD AI Diagnostic Pod · Demo Summary' : 'TD AI 诊断舱 · 仿真摘要') + '</div><h1>' + esc(s.label) + '</h1>' +
+      '<p><small>' + (en ? 'Generated: ' : '生成时间：') + esc(new Date().toLocaleString(en ? 'en-US' : 'zh-CN')) + (en ? ' · Input: ' : ' · 输入：') + esc(state.last.question) + '</small></p>' +
+      '<h2>' + (en ? 'Maturity' : '成熟度') + '</h2><p><b>' + s.score + ' / 100</b>' + (en ? ' (demo)' : '（仿真）') + '</p>' +
+      '<h2>' + (en ? 'Three critical breakpoints' : '三个关键断点') + '</h2><ul>' + s.pains.map(function(p){ return '<li><b>' + esc(p.t) + '</b> (' + esc(p.tag) + '): ' + esc(p.d) + '</li>'; }).join('') + '</ul>' +
+      '<h2>' + (en ? 'AI opportunities' : 'AI 机会') + '</h2><ul>' + s.opps.map(function(o){ return '<li><b>' + esc(o.n) + '</b>: ' + (en ? 'value ' : '价值 ') + o.impact + ' / ' + (en ? 'effort ' : '难度 ') + o.effort + '. ' + esc(o.d) + '</li>'; }).join('') + '</ul>' +
+      '<h2>' + (en ? '90-day roadmap' : '90 天路线') + '</h2><ul>' + s.roadmap.map(function(r){ return '<li><b>' + esc(r.p) + '</b> ' + esc(r.t) + ': ' + esc(r.d) + '</li>'; }).join('') + '</ul>' +
+      '<div class="box"><b>' + (en ? 'Boundary: ' : '边界：') + '</b>' + (en ? 'This is a simulated offline demo output. It does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '本报告为离线演示的仿真输出，用于展示诊断体验，不构成对真实企业的结论。生产版需接入真实资料、专家校准与审计。') + '</div>' +
+      '<p><small>' + (en ? 'TD AI Diagnostic Pod · TD Flow Diagnostics Works engine (demo)' : 'TD AI 诊断舱 · TD 业务痛点流程诊断工厂 引擎（演示）') + '</small></p></body></html>';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -1117,7 +1413,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    showToast('诊断摘要已导出');
+    showToast(tr('诊断摘要已导出', 'Summary exported'));
   }
 
   // Entry points
@@ -1161,14 +1457,14 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
   $('#dxStart').addEventListener('click', function(){ startDiagnosis(); });
   question.addEventListener('input', hideError);
-  $('#dxIndustry').addEventListener('change', function(){ if (state.last) showToast('行业已切换，下一次诊断生效'); });
+  $('#dxIndustry').addEventListener('change', function(){ if (state.last) showToast(tr('行业已切换，下一次诊断生效', 'Industry changed; it will apply to the next diagnosis')); });
 
   var params = new URLSearchParams(window.location.search);
   if (params.get('dx') === '1') {
     setTimeout(function(){
       openDX();
       if (params.get('auto') === '1') {
-        question.value = question.value || '采购寻源周期长，供应商数据分散，比价和审批主要靠邮件';
+        question.value = question.value || tr('采购寻源周期长，供应商数据分散，比价和审批主要靠邮件', 'Sourcing takes too long, supplier data is fragmented, and comparisons and approvals run through email.');
         setTimeout(startDiagnosis, 350);
       }
     }, 500);
@@ -1268,7 +1564,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   };
 
   function openLegal(key){
-    body.innerHTML = LEGAL[key] || LEGAL.terms;
+    body.innerHTML = (LANG === 'en' ? '<div class="legal-note">English legal translation is pending counsel review. The Chinese version prevails until an approved English version is published.</div>' : '') + (LEGAL[key] || LEGAL.terms);
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dx-open');
