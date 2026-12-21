@@ -2,6 +2,15 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.5] - 2026-12-21
+
+### Changed
+
+- Rewrote the public repository README as client-facing company copy.
+- Removed "demo/simulation/static preview only" wording from the README.
+- Simplified the proprietary license note; removed open-source comparison.
+- Strengthened the trademark/brand-asset clause in `LICENSE.txt`.
+
 ## [1.3.4] - 2026-12-21
 
 ### Changed

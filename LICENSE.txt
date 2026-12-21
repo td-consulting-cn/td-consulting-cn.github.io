@@ -1,8 +1,7 @@
 TD PROPRIETARY LICENSE v1.0
 Copyright (c) 2026 TD Consulting 梯递咨询. All rights reserved.
 
-This is a proprietary license, NOT an open-source license. It is not MIT,
-Apache, GPL, or any other open-source license.
+This is a proprietary license. No open-source rights are granted.
 
 1. LIMITED LICENSE
 Subject to a separate written agreement with TD Consulting, you are granted a
@@ -28,8 +27,8 @@ services, subject to the applicable privacy policy, NDA, and DPA.
 
 4. TRADEMARKS
 TD, TD Consulting, 梯递咨询, TD AI 诊断舱, TD 业务痛点流程诊断工厂, TD 转型工厂,
-and related logos are trademarks or business identifiers of TD Consulting.
-This license does not grant any trademark rights.
+and related logos are brand assets of TD Consulting, protected by copyright,
+trademark and trade-secret laws. This license does not grant any trademark rights.
 
 5. NO WARRANTY
 THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
