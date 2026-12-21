@@ -2,6 +2,25 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.0] - 2026-12-21
+
+### Added
+
+- Chinese/English language switcher with `?lang=en` and `localStorage` persistence.
+- English marketing copy, diagnostic UI, process logs, report headings, scenario data, summary copy and HTML export.
+- English legal-modal notice; Chinese legal text remains authoritative pending counsel review.
+
+### Changed
+
+- `html lang` and document title update by language.
+- Language switch reloads the page to keep the hero animation and report rendering consistent.
+- `VERSION` bumped to `1.3.0`.
+
+### Not included
+
+- Japanese and Korean translations (deferred until content freeze and human review).
+- Approved English legal terms.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
