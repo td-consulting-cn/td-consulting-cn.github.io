@@ -2,6 +2,17 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.1] - 2026-12-21
+
+### Fixed
+
+- iOS Safari mobile layout for the diagnostic overlay.
+- `viewport-fit=cover` and safe-area padding for notch and home indicator.
+- `100dvh` shell height for Safari dynamic browser chrome.
+- Diagnostic grid, input, stage and header constrained to viewport width to prevent horizontal clipping.
+- Mobile report cards, KPI cards, flow strip and 90-day roadmap fit at 390px.
+- Reduced oversized idle orb on narrow screens.
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
