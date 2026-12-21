@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local dependencies and logs
+node_modules/
+*.log
+
+# Local previews and archives
+preview/
+*.zip
