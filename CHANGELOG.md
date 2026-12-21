@@ -2,6 +2,14 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.3] - 2026-12-21
+
+### Changed
+
+- Strengthened public IP statement: brand, methodology, diagnostic model, report structure, UI and code are core assets.
+- Added ongoing trademark, software copyright and patent positioning statement.
+- Removed weaker "subject to actual registration" phrasing from the public footer.
+
 ## [1.3.2] - 2026-12-21
 
 ### Changed
