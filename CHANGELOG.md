@@ -2,6 +2,13 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.6] - 2026-12-21
+
+### Fixed
+
+- Removed the last public "template / must be reviewed by a lawyer" note from `LICENSE.txt`.
+- Replaced it with a signed-agreement precedence clause, so the public license reads as final proprietary terms.
+
 ## [1.3.5] - 2026-12-21
 
 ### Changed

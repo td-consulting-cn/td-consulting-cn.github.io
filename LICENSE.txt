@@ -53,8 +53,8 @@ court at the location of the TD Consulting operating entity.
 For licensing, citation, partnership, resale, secondary development, or other
 commercial use, contact: chen.hongqiang@outlook.com.
 
-10. NOTE
+10. RELATIONSHIP TO SIGNED AGREEMENTS
 Copyright protects expression, not abstract ideas. Trade secrets, trademarks,
-patents, NDAs, and written contracts are also required to protect business
-methods and brand assets. This document is a template and must be reviewed by a
-qualified lawyer before publication or commercial use.
+patents, NDAs, and written contracts also protect business methods and brand
+assets. Where a signed agreement with TD Consulting covers the same subject
+matter, the signed agreement prevails over this notice.
