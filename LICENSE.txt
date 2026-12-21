@@ -1,0 +1,61 @@
+TD PROPRIETARY LICENSE v1.0
+Copyright (c) 2026 TD Consulting 梯递咨询. All rights reserved.
+
+This is a proprietary license, NOT an open-source license. It is not MIT,
+Apache, GPL, or any other open-source license.
+
+1. LIMITED LICENSE
+Subject to a separate written agreement with TD Consulting, you are granted a
+limited, revocable, non-exclusive, non-transferable right to view and evaluate
+the materials in this repository for the purpose of considering a business
+relationship with TD Consulting. No other rights are granted.
+
+2. PROHIBITED USES
+Without prior written permission from TD Consulting, you may not:
+(a) copy, reproduce, modify, adapt, translate, or create derivative works;
+(b) distribute, publish, sublicense, rent, lease, sell, resell, or commercially
+    exploit the materials;
+(c) reverse engineer, decompile, disassemble, scrape, or extract the source,
+    models, prompts, scoring logic, data structures, or methodologies;
+(d) use the materials to train, fine-tune, evaluate, or improve any similar or
+    competing product, model, or service;
+(e) remove or obscure any copyright, trademark, or proprietary notice.
+
+3. USER CONTENT
+You retain ownership of content you lawfully upload. You grant TD Consulting a
+limited license to process that content solely to provide the requested
+services, subject to the applicable privacy policy, NDA, and DPA.
+
+4. TRADEMARKS
+TD, TD Consulting, 梯递咨询, TD AI 诊断舱, TD 业务痛点流程诊断工厂, TD 转型工厂,
+and related logos are trademarks or business identifiers of TD Consulting.
+This license does not grant any trademark rights.
+
+5. NO WARRANTY
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+6. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, TD CONSULTING SHALL NOT BE LIABLE FOR ANY
+INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF
+PROFITS, DATA, OR BUSINESS OPPORTUNITY, ARISING FROM THE USE OF THE MATERIALS.
+
+7. TERMINATION
+This license terminates automatically upon any breach. Upon termination, you
+must stop using the materials and destroy all copies in your possession.
+
+8. GOVERNING LAW
+This license is governed by the laws of the People's Republic of China, without
+regard to conflict-of-law rules. Disputes shall be submitted to the competent
+court at the location of the TD Consulting operating entity.
+
+9. PERMISSION REQUESTS
+For licensing, citation, partnership, resale, secondary development, or other
+commercial use, contact: chen.hongqiang@outlook.com.
+
+10. NOTE
+Copyright protects expression, not abstract ideas. Trade secrets, trademarks,
+patents, NDAs, and written contracts are also required to protect business
+methods and brand assets. This document is a template and must be reviewed by a
+qualified lawyer before publication or commercial use.

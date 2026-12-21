@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD梯递咨询 — AI原生与AI重塑IT咨询</title>
+<meta name="description" content="TD梯递咨询专注AI原生、AI重塑与企业IT咨询，帮助企业将AI嵌入战略、流程、组织和技术架构。">
+<meta name="copyright" content="© 2026 TD Consulting 梯递咨询. All rights reserved.">
+<meta name="author" content="Richard Chen, TD Consulting">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --ink:#0b1d3a;
+  --ink-2:#1d2f4f;
+  --accent:#5b7cf0;
+  --dot:#2fe0d0;
+  --panel:#0e1f3d;
+  --panel-line:rgba(255,255,255,.12);
+  --gut:clamp(20px,5.7vw,82px);
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.atmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#fff}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.nav{position:fixed;z-index:50;top:20px;left:var(--gut);right:var(--gut);height:60px;border-radius:999px;background:#fff;display:flex;align-items:center;padding:0 10px 0 22px;box-shadow:0 1px 0 rgba(11,29,58,.04),0 10px 30px -18px rgba(11,29,58,.25);opacity:0;transform:translateY(-8px);animation:navin .9s var(--ease) .15s forwards}
+@keyframes navin{to{opacity:1;transform:none}}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:25px;height:25px}
+.links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:31px;font-size:14px;font-weight:500}
+.links span{opacity:.92}
+.right{margin-left:auto;display:flex;align-items:center}
+.login{font-size:14px;font-weight:500;padding:0 14px}
+.navcta{width:42px;height:42px;overflow:hidden;border-radius:999px;margin-left:-42px;transform:scale(0);transform-origin:100% 50%;transition:transform .35s var(--ease),width .65s var(--ease) .22s,margin .35s var(--ease)}
+.navcta .btn{width:142px}
+.navcta .btn>span.lbl{opacity:0;transition:opacity .4s .45s}
+.nav.on .navcta{width:142px;margin-left:16px;transform:scale(1)}
+.nav.on .navcta .btn>span.lbl{opacity:1}
+.nav.on .login{padding-right:0}
+
+.btn{position:relative;display:inline-flex;align-items:center;height:42px;padding:0 46px 0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.btn .dot{position:absolute;right:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--dot);box-shadow:0 0 10px rgba(47,224,208,.7);transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),right .45s var(--ease),box-shadow .45s;display:grid;place-items:center}
+.btn .dot svg{width:12px;height:12px;opacity:0;transform:translateX(-4px);transition:opacity .3s .05s,transform .45s var(--ease)}
+.btn:hover .dot{width:32px;height:32px;margin-top:-16px;right:5px;box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn:hover .dot svg{opacity:1;transform:none}
+.btn.lg{height:62px;padding:0 62px 0 28px;font-size:17px}
+.btn.lg .dot{width:14px;height:14px;margin-top:-7px;right:24px}
+.btn.lg:hover .dot{width:48px;height:48px;margin-top:-24px;right:7px}
+.btn.lg .dot svg{width:16px;height:16px}
+
+main{position:relative;z-index:1}
+.hero{position:relative;height:100vh;min-height:640px;padding:0 var(--gut)}
+.hero h1{position:absolute;left:var(--gut);top:21.5vh;font-weight:400;font-size:clamp(34px,4.65vw,70px);line-height:1.03;letter-spacing:-.035em;white-space:nowrap}
+.hero h1 .hl{color:var(--accent)}
+.trust{position:absolute;left:var(--gut);top:58vh;font-size:clamp(15px,1.28vw,19px);letter-spacing:-.015em;color:var(--ink-2)}
+.hero .btn.lg{position:absolute;left:var(--gut);bottom:7.5vh}
+.logos{position:absolute;right:0;width:50%;top:55vh;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+.logos .cell{position:relative;display:grid;place-items:center;color:#3e4d68;text-align:center;padding:10px}
+.logos .cell::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(11,29,58,.08),rgba(11,29,58,.05))}
+.logos .cell:nth-child(n+5)::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(11,29,58,.06)}
+.lg-mark{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.04em;font-weight:600}
+.lg-mark svg{height:20px;width:auto}
+
+.rv .ch{display:inline;color:transparent;transition:none}
+.fade-up{opacity:0;transform:translateY(14px)}
+.ready .fade-up{animation:fu .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes fu{to{opacity:1;transform:none}}
+
+.statement{position:relative;height:306vh;margin-top:-31vh;pointer-events:none}
+.statement .pin{position:sticky;top:0;height:100vh;padding:0 var(--gut)}
+.statement p{position:absolute;left:0;right:0;top:41.5vh;text-align:center;font-weight:400;font-size:clamp(20px,2.8vw,42px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;will-change:transform}
+
+.split{position:relative;z-index:2;background:var(--panel);color:#fff;min-height:100vh;display:grid;grid-template-columns:58.3% 41.7%}
+.split .l{position:relative;padding-left:var(--gut)}
+.split .l::before{content:"";position:absolute;left:var(--gut);top:0;bottom:0;width:1px;background:var(--panel-line)}
+.split h2{font-weight:400;font-size:clamp(32px,3.15vw,48px);line-height:1.08;letter-spacing:-.03em;padding:21vh 0 0 6.2vw;max-width:14em}
+.split .row{margin-top:6.4vh;border-top:1px solid var(--panel-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;padding:3vh 6vw 0 6.2vw}
+.split .row h3{font-weight:400;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.02em}
+.split .row p{font-size:clamp(13px,1.1vw,16px);line-height:1.38;letter-spacing:-.01em;color:rgba(255,255,255,.55);max-width:20em}
+.split .row p b{font-weight:500;color:#fff}
+.split .r{position:relative;overflow:hidden;background:linear-gradient(145deg,#10264b,#0b1d3a)}
+.ai-map{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08);transform-origin:50% 60%;will-change:transform}
+.ai-map .grid{opacity:.18}
+.ai-map .node{filter:drop-shadow(0 0 16px rgba(91,124,240,.65))}
+
+@media (max-width:820px){
+  .links{display:none}
+  .nav{height:54px;top:12px}
+  .nav.on .navcta{margin-left:8px}
+  .login{padding:0 6px}
+  .hero h1{top:17vh;font-size:7.4vw;white-space:normal}
+  .statement p{white-space:normal;font-size:23px;max-width:15em}
+  .statement p br{display:none}
+  .lg-mark{font-size:11px!important}
+  .trust{top:44vh}
+  .logos{left:0;width:auto;top:50vh;bottom:18vh;grid-template-columns:repeat(4,1fr)}
+  .lg-mark span{display:none}
+  .hero .btn.lg{bottom:6vh}
+  .split{grid-template-columns:1fr;grid-template-rows:auto 70vh}
+  .split h2{padding:16vh 0 0 6vw}
+  .split .row{grid-template-columns:1fr;padding:3vh 6vw 6vh}
+}
+/* ===== TD AI Diagnostic Pod ===== */
+:root{
+  --dx-ink:#0b1d3a;
+  --dx-ink-2:#1d2f4f;
+  --dx-blue:#5b7cf0;
+  --dx-cyan:#2fe0d0;
+  --dx-soft:#f3f6ff;
+  --dx-line:rgba(11,29,58,.12);
+  --dx-muted:#6b7892;
+  --dx-danger:#ef6a6a;
+  --dx-warn:#f2b544;
+}
+button{font-family:inherit}
+.links a{opacity:.92;transition:opacity .2s}
+.links a:hover{opacity:1;color:var(--accent)}
+.btn{border:0;cursor:pointer;text-align:left}
+.hero .btn.lg{cursor:pointer}
+.dx-hero-console{position:absolute;left:var(--gut);top:66vh;width:min(620px,44vw);z-index:4}
+.dx-hero-kicker{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px;font-weight:600}
+.dx-live-dot{width:7px;height:7px;border-radius:50%;background:#26c6a6;box-shadow:0 0 0 5px rgba(38,198,166,.12);animation:dxpulse 1.8s infinite}
+.dx-hero-row{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid rgba(11,29,58,.1);border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 18px 50px -26px rgba(11,29,58,.45);backdrop-filter:blur(18px)}
+.dx-hero-row input{flex:1;min-width:0;height:42px;border:0;outline:none;background:transparent;padding:0 8px;font-size:13.5px;color:var(--ink)}
+.dx-hero-row input::placeholder{color:#8a96ab}
+.dx-hero-upload{width:42px;height:42px;border-radius:12px;border:1px solid rgba(11,29,58,.1);background:#fff;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.dx-hero-upload:hover{background:var(--dx-soft);border-color:rgba(91,124,240,.35)}
+.dx-hero-start{height:42px;border-radius:12px;border:0;background:var(--ink);color:#fff;padding:0 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
+.dx-hero-start:hover{background:#12294f;transform:translateY(-1px)}
+.dx-hero-start span{color:var(--dx-cyan);font-size:15px}
+.dx-hero-hint{font-size:11px;color:var(--ink-2);opacity:.7;margin:7px 0 0 10px}
+.dx-hero-hint b{font-weight:600;color:var(--accent)}
+
+.dx-section{position:relative;z-index:3;background:#f4f7ff;border-top:1px solid rgba(11,29,58,.06);padding:clamp(64px,9vw,124px) var(--gut);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center}
+.dx-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+.dx-section h2{font-weight:400;font-size:clamp(32px,4.2vw,58px);line-height:1.06;letter-spacing:-.035em;max-width:12em}
+.dx-section p{font-size:clamp(14px,1.15vw,17px);line-height:1.7;color:#5e6b83;max-width:34em;margin-top:20px}
+.dx-section .dx-btn{margin-top:28px}
+.dx-section-steps{display:grid;gap:10px}
+.dx-step-card{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:18px;border:1px solid rgba(11,29,58,.09);background:rgba(255,255,255,.78);border-radius:16px;backdrop-filter:blur(14px)}
+.dx-step-num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#e9efff;color:var(--accent);font-weight:700;font-size:13px}
+.dx-step-card h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.dx-step-card p{font-size:12px;line-height:1.55;margin:0;color:#72809a}
+
+.dx-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,10,24,.68);backdrop-filter:blur(18px);display:none;padding:clamp(8px,2vw,26px)}
+.dx-overlay.is-open{display:grid;place-items:center}
+.dx-shell{width:min(1280px,100%);height:min(880px,100%);background:#f7f9ff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 120px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.2)}
+.dx-head{flex:0 0 64px;height:64px;background:#08162e;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px 0 22px}
+.dx-brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.dx-brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--dx-blue),var(--dx-cyan));display:grid;place-items:center;color:#08162e;font-size:11px;font-weight:800}
+.dx-head-badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:rgba(255,255,255,.7);white-space:nowrap}
+.dx-head-spacer{flex:1}
+.dx-head-status{display:flex;align-items:center;gap:7px;font-size:11px;color:rgba(255,255,255,.66)}
+.dx-head-status i{width:6px;height:6px;background:#2fe0d0;border-radius:50%;box-shadow:0 0 10px #2fe0d0}
+.dx-close{width:36px;height:36px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1;transition:.2s}
+.dx-close:hover{background:rgba(255,255,255,.14)}
+.dx-body{display:grid;grid-template-columns:360px minmax(0,1fr);min-height:0;flex:1}
+.dx-input{background:#fff;border-right:1px solid rgba(11,29,58,.08);padding:22px;overflow:auto}
+.dx-stage{position:relative;background:#08162e;color:#fff;overflow:auto;padding:clamp(18px,3vw,34px);transition:background .4s,color .4s}
+.dx-stage.done{background:#eef3fb;color:var(--dx-ink)}
+.dx-label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8490a8;margin-bottom:8px}
+.dx-textarea{width:100%;min-height:108px;resize:vertical;border:1px solid rgba(11,29,58,.14);border-radius:12px;padding:12px;font:13px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:#fbfcff;outline:none;transition:.2s}
+.dx-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,124,240,.12)}
+.dx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dx-chip{border:1px solid rgba(11,29,58,.1);background:#fff;color:#5c6982;border-radius:999px;padding:6px 9px;font-size:10.5px;cursor:pointer;line-height:1.2;transition:.2s}
+.dx-chip:hover{border-color:rgba(91,124,240,.45);color:var(--accent);background:#f6f8ff}
+.dx-block{margin-top:18px}
+.dx-drop{border:1px dashed rgba(11,29,58,.2);border-radius:14px;padding:18px 14px;text-align:center;background:#fafbff;cursor:pointer;transition:.2s}
+.dx-drop:hover,.dx-drop.is-over{border-color:var(--accent);background:#f3f6ff}
+.dx-drop-icon{width:34px;height:34px;margin:0 auto 8px;border-radius:10px;background:#eaf0ff;display:grid;place-items:center;color:var(--accent);font-size:16px}
+.dx-drop b{display:block;font-size:12px;color:var(--ink);font-weight:600}
+.dx-drop small{display:block;font-size:10.5px;color:#8793a8;margin-top:4px}
+.dx-files{display:grid;gap:5px;margin-top:8px}
+.dx-file-row{display:flex;align-items:center;gap:7px;background:#f5f8ff;border:1px solid rgba(11,29,58,.06);border-radius:8px;padding:6px 8px;font-size:10.5px;color:#53617a}
+.dx-file-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx-file-row button{border:0;background:transparent;color:#98a3b6;cursor:pointer;font-size:13px;line-height:1}
+.dx-select{width:100%;height:40px;border:1px solid rgba(11,29,58,.14);border-radius:10px;background:#fbfcff;padding:0 10px;font-size:12px;color:var(--ink);outline:none}
+.dx-start{width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;transition:.2s}
+.dx-start:hover{background:#12294f;transform:translateY(-1px)}
+.dx-start:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.dx-privacy{font-size:10.5px;line-height:1.5;color:#8a96aa;margin-top:12px}
+.dx-privacy b{color:#5b7cf0;font-weight:600}
+.dx-error{display:none;margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff1f1;color:#c64a4a;font-size:11px;line-height:1.4}
+.dx-error.on{display:block}
+
+.dx-idle{min-height:100%;display:grid;place-items:center;text-align:center;padding:20px}
+.dx-orb{position:relative;width:230px;height:230px;margin:0 auto 34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,rgba(91,124,240,.32),rgba(8,22,46,0) 66%)}
+.dx-orb:before,.dx-orb:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(91,124,240,.35);animation:dxring 4s linear infinite}
+.dx-orb:after{inset:26px;border-color:rgba(47,224,208,.24);animation-duration:6s;animation-direction:reverse}
+.dx-orb-core{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--dx-blue),#8ea8ff);box-shadow:0 0 50px rgba(91,124,240,.5),inset 0 0 22px rgba(255,255,255,.35);display:grid;place-items:center;color:#061228;font-size:10px;font-weight:800;letter-spacing:.12em;z-index:2}
+.dx-orb-core:after{content:"";position:absolute;width:112px;height:112px;border-radius:50%;border:1px dashed rgba(47,224,208,.5);animation:dxspin 12s linear infinite}
+.dx-idle h2{font-weight:400;font-size:clamp(24px,3vw,38px);letter-spacing:-.03em;line-height:1.1}
+.dx-idle p{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.55);max-width:34em;margin:12px auto 0}
+.dx-idle .dx-mini-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dx-mini-tag{font-size:10px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 8px}
+
+.dx-running{display:none}
+.dx-stage.running .dx-idle{display:none}
+.dx-stage.running .dx-running{display:block}
+.dx-running-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px}
+.dx-running-head h2{font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em}
+.dx-running-head p{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:6px}
+.dx-pct{font-size:34px;font-weight:300;letter-spacing:-.04em;color:var(--dx-cyan);white-space:nowrap}
+.dx-pct small{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-left:4px}
+.dx-progress{height:4px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.dx-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--dx-blue),var(--dx-cyan));border-radius:999px;transition:width .5s ease}
+.dx-pipeline{display:grid;gap:8px;margin-bottom:20px}
+.dx-pipe-step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.03);opacity:.35;transition:.35s}
+.dx-pipe-step.on{opacity:1;border-color:rgba(91,124,240,.45);background:rgba(91,124,240,.1);transform:translateX(3px)}
+.dx-pipe-step.done{opacity:.8;border-color:rgba(47,224,208,.28)}
+.dx-pipe-num{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:10px;color:rgba(255,255,255,.7)}
+.dx-pipe-step.on .dx-pipe-num{background:var(--dx-blue);color:#fff}
+.dx-pipe-step.done .dx-pipe-num{background:rgba(47,224,208,.18);color:var(--dx-cyan)}
+.dx-pipe-step b{display:block;font-size:12px;font-weight:600}
+.dx-pipe-step small{display:block;font-size:10px;color:rgba(255,255,255,.45);margin-top:2px}
+.dx-pipe-state{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.dx-pipe-state.on{color:var(--dx-cyan)}
+.dx-log{border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(0,0,0,.2);padding:12px;font:10.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:rgba(255,255,255,.55);max-height:150px;overflow:auto}
+.dx-log .ok{color:var(--dx-cyan)}
+.dx-log .warn{color:#f2c56b}
+.dx-log div{animation:dxlog .35s ease both}
+
+.dx-report{display:none}
+.dx-stage.done .dx-running,.dx-stage.done .dx-idle{display:none}
+.dx-stage.done .dx-report{display:block}
+.dx-report-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:16px}
+.dx-report-head .dx-report-kicker{font-size:10px;letter-spacing:.14em;color:var(--dx-blue);text-transform:uppercase;font-weight:700;margin-bottom:7px}
+.dx-report-head h2{font-weight:400;font-size:clamp(24px,2.8vw,36px);letter-spacing:-.035em;line-height:1.08;color:var(--dx-ink)}
+.dx-report-head p{font-size:12px;line-height:1.55;color:#697690;margin-top:7px;max-width:58em}
+.dx-score{text-align:center;flex:0 0 auto}
+.dx-ring{--v:46;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--dx-blue) calc(var(--v)*1%),#d9e2f3 0);position:relative;display:grid;place-items:center;box-shadow:0 8px 20px -12px rgba(91,124,240,.5)}
+.dx-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.dx-ring span{position:relative;z-index:1;display:flex;align-items:baseline;gap:1px;color:var(--dx-ink)}
+.dx-ring b{font-size:25px;font-weight:500;letter-spacing:-.05em}
+.dx-ring small{font-size:9px;color:#8b97aa}
+.dx-score label{display:block;font-size:9px;color:#8b97aa;margin-top:5px;letter-spacing:.06em}
+.dx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.dx-kpi{background:#fff;border:1px solid rgba(11,29,58,.08);border-radius:12px;padding:11px 12px;min-width:0}
+.dx-kpi b{display:block;font-size:18px;font-weight:500;letter-spacing:-.03em;color:var(--dx-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-kpi span{display:block;font-size:10px;color:#7d899d;margin-top:2px}
+.dx-kpi small{display:block;font-size:9px;color:#a4aebe;margin-top:3px}
+.dx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10px}
+.dx-card{background:#fff;border:1px solid rgba(11,29,58,.08);border-radius:14px;padding:14px;min-width:0}
+.dx-card h3{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--dx-ink);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dx-card h3 em{font-style:normal;font-size:9px;color:#9aa5b7;font-weight:400;letter-spacing:.04em}
+.dx-pain{display:grid;gap:9px}
+.dx-pain-item{border-top:1px solid #eef1f7;padding-top:8px}
+.dx-pain-item:first-child{border-top:0;padding-top:0}
+.dx-pain-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.dx-pain-top b{font-size:11.5px;font-weight:600;color:#26344e;flex:1}
+.dx-tag{font-size:8.5px;border-radius:999px;padding:2px 5px;background:#eef3ff;color:#5b7cf0;white-space:nowrap}
+.dx-pain p{font-size:10.5px;line-height:1.55;color:#77849a;margin:0}
+.dx-sev{height:3px;border-radius:999px;background:#edf0f6;margin-top:6px;overflow:hidden}
+.dx-sev i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f2b544,#ef6a6a)}
+.dx-matrix{position:relative;height:212px;border-radius:10px;background:linear-gradient(180deg,#f8faff,#f2f6ff);border:1px solid #e9eef8;overflow:hidden;margin-top:2px}
+.dx-matrix:before,.dx-matrix:after{content:"";position:absolute;background:#dfe7f4}
+.dx-matrix:before{left:50%;top:0;bottom:0;width:1px}
+.dx-matrix:after{top:50%;left:0;right:0;height:1px}
+.dx-axis-x,.dx-axis-y{position:absolute;font-size:8px;color:#9aa6b8;letter-spacing:.04em}
+.dx-axis-x{right:8px;bottom:7px}
+.dx-axis-y{left:7px;top:7px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.dx-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--dx-blue);box-shadow:0 0 0 4px rgba(91,124,240,.14);transform:translate(-50%,50%);z-index:2}
+.dx-dot:nth-of-type(2){background:#2fc7b5;box-shadow:0 0 0 4px rgba(47,199,181,.14)}
+.dx-dot:nth-of-type(3){background:#f2b544;box-shadow:0 0 0 4px rgba(242,181,68,.14)}
+.dx-dot span{position:absolute;left:11px;bottom:8px;white-space:nowrap;font-size:8.5px;color:#5e6c84;background:rgba(255,255,255,.8);padding:1px 3px;border-radius:3px}
+.dx-flow{display:flex;align-items:center;gap:5px;overflow:auto;padding:5px 0 3px}
+.dx-node{flex:0 0 auto;border:1px solid #e1e8f4;background:#f8faff;border-radius:7px;padding:7px 7px;font-size:9.5px;color:#53617a;white-space:nowrap}
+.dx-node.bad{border-color:#f0b1b1;background:#fff6f6;color:#b84d4d;box-shadow:0 0 0 3px rgba(239,106,106,.08)}
+.dx-node.good{border-color:#b9e9df;background:#f2fffc;color:#228b7a}
+.dx-arrow{color:#b7c3d6;font-size:11px;flex:0 0 auto}
+.dx-road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dx-road-item{background:#f8faff;border:1px solid #e8eef8;border-radius:9px;padding:8px;min-width:0}
+.dx-road-item b{display:block;font-size:9px;color:var(--dx-blue);letter-spacing:.06em;margin-bottom:4px}
+.dx-road-item strong{display:block;font-size:10px;font-weight:600;color:#35425a;line-height:1.35}
+.dx-road-item small{display:block;font-size:8.5px;line-height:1.4;color:#8c98aa;margin-top:3px}
+.dx-evidence{margin-top:10px;border:1px solid rgba(11,29,58,.08);background:rgba(255,255,255,.55);border-radius:12px;padding:11px 12px}
+.dx-evidence b{font-size:10px;color:#4a5872}
+.dx-evidence p{font-size:9.5px;line-height:1.55;color:#8793a7;margin:4px 0 0}
+.dx-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.dx-btn{height:36px;border-radius:9px;border:1px solid rgba(11,29,58,.12);background:#fff;color:#34425a;padding:0 12px;font-size:10.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.dx-btn:hover{border-color:rgba(91,124,240,.4);color:var(--dx-blue);background:#f7f9ff}
+.dx-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.dx-btn.primary:hover{background:#12294f;color:#fff}
+.dx-fab{display:none;position:fixed;right:16px;bottom:18px;z-index:120;height:46px;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:0 16px;font-size:12px;font-weight:600;box-shadow:0 12px 30px -12px rgba(11,29,58,.7);align-items:center;gap:7px;cursor:pointer}
+.dx-fab i{width:7px;height:7px;border-radius:50%;background:var(--dx-cyan);box-shadow:0 0 10px var(--dx-cyan)}
+.dx-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:300;background:#0b1d3a;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:11.5px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 15px 40px -15px rgba(0,0,0,.6)}
+.dx-toast.on{opacity:1;transform:translate(-50%,0)}
+body.dx-open{overflow:hidden}
+@keyframes dxpulse{0%,100%{box-shadow:0 0 0 4px rgba(38,198,166,.12)}50%{box-shadow:0 0 0 8px rgba(38,198,166,.02)}}
+@keyframes dxspin{to{transform:rotate(360deg)}}
+@keyframes dxring{0%{transform:scale(.96);opacity:.6}50%{transform:scale(1.03);opacity:1}100%{transform:scale(.96);opacity:.6}}
+@keyframes dxlog{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+@media(max-width:1100px){
+  .dx-hero-console{width:min(560px,52vw)}
+  .dx-body{grid-template-columns:320px minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .dx-section{grid-template-columns:1fr}
+  .dx-overlay.is-done .dx-input{display:none}
+  .dx-overlay{padding:0}
+  .dx-shell{height:100%;max-height:none;border-radius:0}
+  .dx-body{grid-template-columns:1fr;overflow:auto}
+  .dx-input{border-right:0;border-bottom:1px solid rgba(11,29,58,.08);padding:18px}
+  .dx-stage{min-height:560px}
+  .dx-report-head{flex-direction:column}
+  .dx-score{display:flex;align-items:center;gap:10px;text-align:left}
+  .dx-score label{margin-top:0}
+  .dx-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dx-kpi b{font-size:15px}
+  .dx-grid{grid-template-columns:1fr}
+  .dx-road{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .dx-hero-console{top:49vh;left:var(--gut);right:var(--gut);width:auto}
+  .hero .logos{display:none}
+  .dx-hero-start{padding:0 11px;font-size:12px}
+  .dx-hero-row input{font-size:12px}
+  .dx-fab{display:inline-flex}
+  .dx-head{padding:0 10px 0 14px;gap:8px}
+  .dx-head-badge{display:none}
+  .dx-head-status{display:none}
+  .dx-running-head{align-items:flex-start}
+  .dx-pct{font-size:26px}
+  .dx-report-head h2{font-size:23px}
+  .dx-ring{width:76px;height:76px}
+  .dx-ring b{font-size:21px}
+  .dx-stage{padding:18px}
+  .dx-log{max-height:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .dx-orb:before,.dx-orb:after,.dx-orb-core:after{display:none}
+}
+/* ===== Legal, brand, consent ===== */
+.dx-footer{position:relative;z-index:3;background:#08162e;color:rgba(255,255,255,.62);padding:26px var(--gut);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;border-top:1px solid rgba(255,255,255,.08)}
+.dx-footer b{display:block;color:#fff;font-size:12px;font-weight:600;margin-bottom:5px}
+.dx-footer p,.dx-footer a{font-size:10px;line-height:1.65;color:rgba(255,255,255,.55);margin:0}
+.dx-footer a:hover{color:var(--dx-cyan)}
+.dx-footer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:5px}
+.dx-footer-links button{border:0;background:transparent;color:rgba(255,255,255,.55);font-size:10px;padding:0;cursor:pointer}
+.dx-footer-links button:hover{color:var(--dx-cyan)}
+.dx-footer-mark{font-size:9px;color:rgba(255,255,255,.3);margin-top:8px;line-height:1.6}
+.dx-consent{display:flex;gap:7px;align-items:flex-start;font-size:10px;line-height:1.55;color:#7d899d;margin-top:9px;cursor:pointer}
+.dx-consent input{width:13px;height:13px;margin-top:2px;accent-color:var(--dx-blue);flex:0 0 auto}
+.dx-consent a,.dx-consent button{border:0;background:transparent;padding:0;color:var(--dx-blue);font-size:10px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.dx-legal-overlay{position:fixed;inset:0;z-index:400;background:rgba(3,10,24,.72);backdrop-filter:blur(16px);display:none;padding:clamp(10px,3vw,40px)}
+.dx-legal-overlay.is-open{display:grid;place-items:center}
+.dx-legal-shell{width:min(820px,100%);max-height:min(86vh,760px);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 100px -25px rgba(0,0,0,.7)}
+.dx-legal-head{flex:0 0 56px;background:#08162e;color:#fff;display:flex;align-items:center;padding:0 16px 0 20px;gap:10px}
+.dx-legal-head b{font-size:12px;font-weight:600;flex:1}
+.dx-legal-head small{font-size:9px;color:rgba(255,255,255,.45)}
+.dx-legal-close{width:32px;height:32px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:8px;cursor:pointer;font-size:16px}
+.dx-legal-body{padding:20px 24px 26px;overflow:auto;color:#53617a;font-size:11.5px;line-height:1.75}
+.dx-legal-body h2{font-size:18px;font-weight:500;color:var(--dx-ink);letter-spacing:-.02em;margin:0 0 6px}
+.dx-legal-body h3{font-size:12px;font-weight:600;color:var(--dx-ink);margin:18px 0 5px}
+.dx-legal-body p{margin:5px 0}
+.dx-legal-body ul{padding-left:17px;margin:6px 0}
+.dx-legal-body li{margin:3px 0}
+.dx-legal-body .legal-note{background:#f5f8ff;border:1px solid #e3ebfa;border-radius:9px;padding:9px 11px;font-size:10.5px;color:#6c7a91;margin:10px 0}
+.dx-legal-body .legal-placeholder{color:#b06a20;background:#fffaf0;padding:1px 4px;border-radius:3px}
+@media(max-width:900px){
+  .dx-footer{grid-template-columns:1fr;padding:22px 18px;gap:14px}
+  .dx-legal-overlay{padding:0}
+  .dx-legal-shell{max-height:100%;height:100%;border-radius:0}
+  .dx-legal-body{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"><canvas id="bg" width="96" height="60"></canvas></div>
+
+<header class="nav" id="nav">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#5b7cf0"/><path d="M5 10.2c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0M5 14.2c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    TD梯递咨询
+  </div>
+  <nav class="links"><a href="#ai-native">AI原生</a><a href="#ai-native">AI重塑</a><a href="#method">咨询方法</a><a href="#industries">行业方案</a><a href="#about">关于我们</a><a href="#diagnosis">AI诊断</a></nav>
+  <div class="right">
+    <span class="login">中文</span>
+    <div class="navcta"><button class="btn" type="button" data-dx-open><span class="lbl">预约咨询</span><span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="about">
+    <h1 class="rv" id="h1">让 <span class="hl">AI</span> 成为企业<br>原生能力</h1>
+    <p class="trust fade-up" style="--d:1.15s">TD梯递咨询 · AI原生与AI重塑IT咨询</p>
+    <div class="dx-hero-console" id="dxHeroConsole">
+      <div class="dx-hero-kicker"><span class="dx-live-dot"></span> TD AI 诊断舱 · 先看见问题，再谈方案</div>
+      <div class="dx-hero-row">
+        <input id="dxHeroInput" type="text" autocomplete="off" placeholder="描述一个业务痛点，例如：采购寻源周期长、供应商数据分散">
+        <button class="dx-hero-upload" id="dxHeroUpload" type="button" title="上传企业知识文件" aria-label="上传企业知识文件">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4L8 8M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="dx-hero-start" id="dxHeroStart" type="button">开始诊断 <span>→</span></button>
+      </div>
+      <div class="dx-hero-hint">支持 PDF / Word / Excel / PPT / 文本 · <b>演示模式不上传</b></div>
+    </div>
+    <button class="btn lg fade-up" style="--d:1.3s" type="button" data-dx-open>先做一次 AI 诊断<span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <div class="logos" id="industries">
+      <div class="cell fade-up" style="--d:1.25s"><div class="lg-mark"><svg viewBox="0 0 28 20"><path d="M2 7c4-3 8-3 12 0s8 3 12 0M2 13c4-3 8-3 12 0s8 3 12 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>战略咨询</span></div></div>
+      <div class="cell fade-up" style="--d:1.32s"><div class="lg-mark"><span>架构重塑</span></div></div>
+      <div class="cell fade-up" style="--d:1.39s"><div class="lg-mark"><svg viewBox="0 0 22 20"><rect x="2" y="8" width="4" height="10" fill="currentColor"/><rect x="9" y="3" width="4" height="15" fill="currentColor"/><rect x="16" y="6" width="4" height="12" fill="currentColor"/></svg><span>数据治理</span></div></div>
+      <div class="cell fade-up" style="--d:1.46s"><div class="lg-mark"><span>智能体落地</span></div></div>
+      <div class="cell fade-up" style="--d:1.42s"><div class="lg-mark"><span>流程重构</span></div></div>
+      <div class="cell fade-up" style="--d:1.49s"><div class="lg-mark"><span>组织赋能</span></div></div>
+      <div class="cell fade-up" style="--d:1.56s"><div class="lg-mark"><span>安全部署</span></div></div>
+      <div class="cell fade-up" style="--d:1.63s"><div class="lg-mark"><span>持续运营</span></div></div>
+    </div>
+  </section>
+
+  <section class="statement" id="method">
+    <div class="pin"><p class="rv" id="stmt">AI不只是一个工具<br>它要成为企业的决策、流程、组织与技术底座<br>让每一次判断更快、每一次协作更准<br>让业务持续进化</p></div>
+  </section>
+
+  <section class="split" id="ai-native">
+    <div class="l">
+      <h2 class="rv" id="h2">AI原生，源自<br>业务本身</h2>
+      <div class="row" id="row">
+        <h3>AI重塑咨询</h3>
+        <p><b>从战略到落地，重构企业AI能力。</b> TD梯递咨询围绕业务目标、数据底座、智能体、流程与组织协同，帮助企业完成从“试点AI”到“规模化AI原生运营”的系统性重塑。</p>
+      </div>
+    </div>
+    <div class="r">
+      <svg class="ai-map" id="ship" viewBox="0 0 900 900" aria-label="AI原生企业能力图" role="img">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b7cf0"/><stop offset="1" stop-color="#2fe0d0"/></linearGradient>
+          <radialGradient id="r"><stop stop-color="#5b7cf0" stop-opacity=".7"/><stop offset="1" stop-color="#5b7cf0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="900" height="900" fill="#0b1d3a"/>
+        <g class="grid" stroke="#fff" stroke-width="1"><path d="M0 150H900M0 300H900M0 450H900M0 600H900M0 750H900M150 0V900M300 0V900M450 0V900M600 0V900M750 0V900"/></g>
+        <circle cx="450" cy="450" r="310" fill="url(#r)" opacity=".55"/>
+        <g fill="none" stroke="url(#g)" stroke-width="3" opacity=".8">
+          <path d="M450 450L180 250M450 450L720 230M450 450L760 620M450 450L220 650M450 450L450 120M450 450L450 790"/>
+          <path d="M180 250L720 230L760 620L220 650Z"/>
+        </g>
+        <g class="node" fill="#fff">
+          <circle cx="450" cy="450" r="64" fill="#5b7cf0"/><circle cx="180" cy="250" r="26"/><circle cx="720" cy="230" r="26"/><circle cx="760" cy="620" r="26"/><circle cx="220" cy="650" r="26"/><circle cx="450" cy="120" r="20"/><circle cx="450" cy="790" r="20"/>
+        </g>
+        <g fill="#fff" font-size="24" text-anchor="middle"><text x="450" y="458">AI原生</text><text x="180" y="258">战略</text><text x="720" y="238">数据</text><text x="760" y="628">流程</text><text x="220" y="658">组织</text><text x="450" y="128">架构</text><text x="450" y="798">运营</text></g>
+      </svg>
+    </div>
+  </section>
+<section class="dx-section" id="diagnosis">
+    <div>
+      <div class="dx-eyebrow"><span class="dx-live-dot"></span> TD AI DIAGNOSTIC POD</div>
+      <h2>把一次咨询，<br>压缩成一次诊断体验。</h2>
+      <p>客户不用先写需求书。写下一个真实痛点，或上传一份脱敏后的流程/制度/数据文件，诊断舱会先还原流程断点，再给出 AI 机会组合与 90 天行动路线。后台由 TD 业务痛点流程诊断工厂 国产化脱敏引擎承接。</p>
+      <button class="dx-btn primary" type="button" data-dx-open>启动 AI 诊断舱 <span>→</span></button>
+    </div>
+    <div class="dx-section-steps">
+      <div class="dx-step-card"><div class="dx-step-num">01</div><div><h3>说一个问题</h3><p>一句话描述现状，不需要专业术语。也可以直接上传资料。</p></div></div>
+      <div class="dx-step-card"><div class="dx-step-num">02</div><div><h3>看流程断点</h3><p>识别角色、系统、指标、审批与例外，把“感觉有问题”变成可讨论的结构。</p></div></div>
+      <div class="dx-step-card"><div class="dx-step-num">03</div><div><h3>拿一份蓝图</h3><p>输出 AI 机会矩阵、流程诊断工厂 蓝图与 90 天路线，预约专家做深度解读。</p></div></div>
+    </div>
+  </section>
+</main>
+<footer class="dx-footer">
+  <div>
+    <b>TD Consulting 梯递咨询</b>
+    <p>官网入口：TD AI 诊断舱 · 后台引擎：TD 业务痛点流程诊断工厂 · 内部交付：TD 转型工厂</p>
+    <div class="dx-footer-links">
+      <button type="button" data-legal="terms">用户协议</button>
+      <button type="button" data-legal="privacy">隐私政策</button>
+      <button type="button" data-legal="upload">上传与保密提示</button>
+      <button type="button" data-legal="ip">知识产权与品牌声明</button>
+    </div>
+    <div class="dx-footer-mark">TD、TD AI 诊断舱、TD 业务痛点流程诊断工厂、TD 转型工厂 为 TD Consulting 的商标/标识（以实际注册为准）。</div>
+  </div>
+  <div>
+    <b>版权</b>
+    <p>© 2026 TD Consulting 梯递咨询. All rights reserved.</p>
+    <p>未经书面许可，不得复制、修改、分发、商用、反向工程或用于训练同类产品。</p>
+  </div>
+  <div>
+    <b>创始人联系</b>
+    <p>Richard Chen · 创始人</p>
+    <p><a href="mailto:chen.hongqiang@outlook.com">chen.hongqiang@outlook.com</a></p>
+    <p class="dx-footer-mark">运营主体信息将在正式发布前补充；当前为预览版。</p>
+  </div>
+</footer>
+
+<div class="dx-overlay" id="dxOverlay" aria-hidden="true">
+  <div class="dx-shell" role="dialog" aria-modal="true" aria-labelledby="dxHeadTitle">
+    <header class="dx-head">
+      <div class="dx-brand"><span class="dx-brand-mark">TD</span><span id="dxHeadTitle">TD AI 诊断舱</span></div>
+      <span class="dx-head-badge">TD FLOW DIAGNOSTICS ENGINE</span>
+      <div class="dx-head-spacer"></div>
+      <div class="dx-head-status"><i></i> 本地演示 · 文件不上传</div>
+      <button class="dx-close" id="dxClose" type="button" aria-label="关闭诊断舱">×</button>
+    </header>
+    <div class="dx-body">
+      <aside class="dx-input">
+        <label class="dx-label" for="dxQuestion">01 · 描述你的问题</label>
+        <textarea class="dx-textarea" id="dxQuestion" placeholder="例如：采购寻源周期长，供应商数据分散，比价和审批主要靠邮件，管理层看不到真实进度。"></textarea>
+        <div class="dx-chips" id="dxChips">
+          <button class="dx-chip" type="button">采购寻源周期长</button>
+          <button class="dx-chip" type="button">生产异常响应慢</button>
+          <button class="dx-chip" type="button">客服知识分散</button>
+          <button class="dx-chip" type="button">跨部门流程看不清</button>
+        </div>
+        <div class="dx-block">
+          <span class="dx-label">02 · 上传企业知识（可选）</span>
+          <div class="dx-drop" id="dxDrop" role="button" tabindex="0" aria-label="上传企业知识文件">
+            <div class="dx-drop-icon">＋</div>
+            <b>拖入文件，或点击选择</b>
+            <small>PDF / DOCX / XLSX / PPTX / TXT / CSV / MD</small>
+          </div>
+          <input id="dxFile" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.md,.json" hidden>
+          <div class="dx-files" id="dxFiles"></div>
+          <label class="dx-consent"><input type="checkbox" id="dxAgree"><span>我确认对上传资料拥有合法权利，并同意 <button type="button" data-legal="upload">《上传与保密提示》</button> 与 <button type="button" data-legal="privacy">《隐私政策》</button>；演示模式文件仅本地读取、不上传；该同意不构成正式咨询合同，正式合作以双方书面协议为准。</span></label>
+        </div>
+        <div class="dx-block">
+          <label class="dx-label" for="dxIndustry">03 · 行业场景</label>
+          <select class="dx-select" id="dxIndustry">
+            <option value="auto">自动识别</option>
+            <option value="manufacturing">制造业 / 生产运营</option>
+            <option value="consumer">消费品 / 零售</option>
+            <option value="pharma">医药 / 生命科学</option>
+            <option value="energy">能源 / 化工</option>
+            <option value="finance">金融 / 专业服务</option>
+            <option value="service">客户服务 / 知识运营</option>
+          </select>
+        </div>
+        <button class="dx-start" id="dxStart" type="button">开始 AI 诊断 <span>→</span></button>
+        <div class="dx-error" id="dxError">请先写一句问题，或上传至少一个文件。</div>
+        <p class="dx-privacy"><b>演示边界：</b>本页是离线仿真，文件只在浏览器本地读取，不上传服务器；诊断结果为演示数据，不构成真实企业结论。生产版支持私有化部署、脱敏与审计。详见 <button type="button" data-legal="upload">《上传与保密提示》</button>、<button type="button" data-legal="privacy">《隐私政策》</button>。</p>
+      </aside>
+      <main class="dx-stage" id="dxStage">
+        <div class="dx-idle" id="dxIdle">
+          <div>
+            <div class="dx-orb"><div class="dx-orb-core">AI<br>SCAN</div></div>
+            <h2>一份资料，<br>先看见转型的切入点。</h2>
+            <p>诊断舱会尝试还原：谁在做什么、卡在哪、哪些环节适合 AI、先做哪一步最划算。</p>
+            <div class="dx-mini-tags"><span class="dx-mini-tag">流程还原</span><span class="dx-mini-tag">断点识别</span><span class="dx-mini-tag">机会评分</span><span class="dx-mini-tag">蓝图生成</span></div>
+          </div>
+        </div>
+        <div class="dx-running" id="dxRunning">
+          <div class="dx-running-head">
+            <div><h2 id="dxRunTitle">正在读取业务信号</h2><p id="dxRunSub">TD AI 诊断舱 · TD 业务痛点流程诊断工厂 规则引擎（演示）</p></div>
+            <div class="dx-pct"><span id="dxPct">0</span><small>%</small></div>
+          </div>
+          <div class="dx-progress"><span id="dxBar"></span></div>
+          <div class="dx-pipeline" id="dxPipeline"></div>
+          <div class="dx-log" id="dxLog"></div>
+        </div>
+        <div class="dx-report" id="dxReport"></div>
+      </main>
+    </div>
+  </div>
+</div>
+<button class="dx-fab" type="button" data-dx-open><i></i> AI 诊断</button>
+<div class="dx-toast" id="dxToast"></div>
+
+<div class="dx-legal-overlay" id="dxLegal" aria-hidden="true">
+  <div class="dx-legal-shell" role="dialog" aria-modal="true" aria-labelledby="dxLegalTitle">
+    <header class="dx-legal-head"><b id="dxLegalTitle">TD 法律与品牌声明</b><small>模板 v1.1 · 发布前须律师审阅</small><button class="dx-legal-close" id="dxLegalClose" type="button" aria-label="关闭">×</button></header>
+    <div class="dx-legal-body" id="dxLegalBody"></div>
+  </div>
+</div>
+
+<script>
+function splitChars(el){
+  const chars=[];
+  (function walk(node,parent){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tok=>{
+          if(!tok)return;
+          if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(' '));return}
+          const w=document.createElement('span');w.style.whiteSpace='nowrap';w.style.display='inline-block';
+          [...tok].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.dataset.hl=parent.classList&&parent.classList.contains('hl')?1:0;w.appendChild(s);chars.push(s)});
+          frag.appendChild(w);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1&&n.tagName!=='BR'){walk(n,n)}
+    });
+  })(el,el);
+  return chars;
+}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function paint(chars,p,spread,final,accent,ghost){
+  const n=chars.length;
+  for(let i=0;i<n;i++){
+    const t=Math.min(1,Math.max(0,(p*(1+spread)-i/n)/spread)),s=chars[i];
+    if(t===s._t)continue;s._t=t;
+    let c,a,b;
+    if(t<=0){a=0;c=ghost;b=8}
+    else if(t<.35){const k=t/.35;a=k;c=ghost;b=8*(1-k)+1.5}
+    else if(t<.7){const k=(t-.35)/.35;a=1;c=mix(ghost,accent,k);b=1.5*(1-k)}
+    else{const k=(t-.7)/.3;a=1;c=mix(accent,s.dataset.hl==1?hex('#5b7cf0'):final,k);b=0}
+    s.style.color=`rgba(${c.map(Math.round).join(',')},${a})`;
+    s.style.filter=b>.05?`blur(${b.toFixed(2)}px)`:'none';
+  }
+}
+const INK=hex('#0b1d3a'),ACC=hex('#3f7cff'),WHITE=[255,255,255];
+const h1=splitChars(document.getElementById('h1')),st=splitChars(document.getElementById('stmt')),h2=splitChars(document.getElementById('h2'));
+paint(h1,0,.35,INK,ACC,WHITE);paint(st,0,.28,INK,ACC,WHITE);paint(h2,0,.35,hex('#ffffff'),hex('#8fe6f4'),hex('#5c6f92'));
+
+const cv=document.getElementById('bg'),cx=cv.getContext('2d'),W=cv.width,H=cv.height,img=cx.createImageData(W,H);
+const CORE=hex('#8fd5f1'),RIM=hex('#d2daff'),OUT=[255,255,255];
+const lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const Q=[0,.03,.08,.18,.4,.66,.87,1.15,1.43,1.8],TIP=[.3,.45,.65,.8,.95,1.05,1.05,1.1,1.3,2.4],HALF=[.34,.38,.38,.38,.38,.46,.66,.9,1.6,3],SOFT=[.22,.26,.22,.22,.19,.16,.13,.1,.1,.1];
+function table(arr,q){if(q<=Q[0])return arr[0];for(let i=1;i<Q.length;i++)if(q<=Q[i]){const k=(q-Q[i-1])/(Q[i]-Q[i-1]);return lerp(arr[i-1],arr[i],k)}return arr[arr.length-1]}
+const N=48,CX=new Float32Array(N),CY=new Float32Array(N);
+let cur={tip:-.3,half:.3,soft:.1},tgt={tip:-.3,half:.3,soft:.1},intro=0;
+function drawBg(t){
+  const asp=innerWidth/innerHeight,E=.72,RND=.25;
+  const tip=cur.tip+Math.sin(t*.00033+1.3)*.02,tipD=Math.max(.05,tip),half=(cur.half+Math.sin(t*.0005)*.015)*asp,soft=cur.soft;
+  for(let j=0;j<N;j++){const yy=-.3+(tip+.3)*j/(N-1);CY[j]=yy;CX[j]=half*Math.pow(Math.max(0,1-yy/tipD),E)}
+  const d=img.data;let i=0;
+  for(let y=0;y<H;y++){const py=(y+.5)/H,wy=py<tip?half*Math.pow(1-py/tipD,E):0;
+    for(let x=0;x<W;x++){const px=Math.abs(((x+.5)/W-.5)*asp);let m=1e9;
+      for(let j=0;j<N-1;j++){const ax=CX[j],ay=CY[j],bx=CX[j+1]-ax,by=CY[j+1]-ay,l=bx*bx+by*by,k=l>0?Math.min(1,Math.max(0,((px-ax)*bx+(py-ay)*by)/l)):0,dx=px-ax-k*bx,dy=py-ay-k*by,dd=dx*dx+dy*dy;if(dd<m)m=dd}
+      const sd=((py<tip&&px<wy)?-Math.sqrt(m):Math.sqrt(m))-RND,g=1-sm((sd+soft)/(2*soft)),c=g<.38?mix(OUT,RIM,sm(g/.38)):mix(RIM,CORE,sm((g-.38)/.62));
+      d[i++]=c[0];d[i++]=c[1];d[i++]=c[2];d[i++]=255;
+    }}
+  cx.putImageData(img,0,0);
+}
+function loop(t){for(const k in cur)cur[k]+=(tgt[k]-cur[k])*.12;drawBg(t);requestAnimationFrame(loop)}
+
+const nav=document.getElementById('nav');let t0=null;const INTRO=1.25;
+function introStep(ts){if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/1000/INTRO);paint(h1,k,.35,INK,ACC,WHITE);intro=sm(Math.min(1,Math.max(0,((ts-t0)/1000-.25)/1.05)));onScroll();if(k<1||intro<1)requestAnimationFrame(introStep)}
+requestAnimationFrame(ts=>{document.body.classList.add('ready');requestAnimationFrame(introStep);requestAnimationFrame(loop)});
+
+const stmt=document.getElementById('stmt'),split=document.getElementById('ai-native'),ship=document.getElementById('ship'),row=document.getElementById('row');
+row.style.opacity=0;row.style.transform='translateY(14px)';row.style.transition='opacity .9s cubic-bezier(.22,.7,.2,1),transform .9s cubic-bezier(.22,.7,.2,1)';
+function onScroll(){
+  const vh=innerHeight,q=scrollY/vh;
+  tgt.tip=lerp(-.3,table(TIP,q),intro);tgt.half=lerp(.3,table(HALF,q),intro);tgt.soft=lerp(.1,table(SOFT,q),intro);
+  if(intro<1){cur.tip=tgt.tip;cur.half=tgt.half;cur.soft=tgt.soft}
+  const s=Math.min(1,Math.max(0,(q-.69)/.74));stmt.style.transform=`translateY(${(.205*(1-s)*(1-s)*vh).toFixed(1)}px)`;
+  const p=Math.min(1,Math.max(0,(q-.56)/2.03));paint(st,p,.16,INK,ACC,WHITE);nav.classList.toggle('on',p>.4);
+  const sr=split.getBoundingClientRect(),p2=Math.min(1,Math.max(0,(.8-sr.top/vh)/.65));
+  paint(h2,p2,.35,hex('#ffffff'),hex('#8fe6f4'),hex('#5c6f92'));
+  const on=p2>.92;if(on!==row._on){row._on=on;row.style.opacity=on?1:0;row.style.transform=on?'none':'translateY(14px)'}
+  const sp=Math.min(1,Math.max(0,1-sr.top/vh));ship.style.transform=`scale(${(1.08-sp*.08).toFixed(4)})`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var overlay = $('#dxOverlay');
+  var stage = $('#dxStage');
+  var report = $('#dxReport');
+  var question = $('#dxQuestion');
+  var fileInput = $('#dxFile');
+  var filesBox = $('#dxFiles');
+  var errorBox = $('#dxError');
+  var pipeline = $('#dxPipeline');
+  var logBox = $('#dxLog');
+  var bar = $('#dxBar');
+  var pct = $('#dxPct');
+  var toast = $('#dxToast');
+
+  var state = {
+    files: [],
+    fileText: '',
+    reading: Promise.resolve(),
+    scenario: null,
+    question: '',
+    last: null,
+    timer: null,
+    step: 0
+  };
+
+  var INDUSTRY = {
+    manufacturing: 'production',
+    consumer: 'procurement',
+    pharma: 'production',
+    energy: 'production',
+    finance: 'management',
+    service: 'service'
+  };
+
+  var SCENARIOS = {
+    procurement: {
+      label: '采购寻源与供应商协同',
+      kicker: 'SOURCE TO CONTRACT',
+      score: 46,
+      summary: '从需求提出到合同履约，断点集中在供应商主数据、询价比价串行和审批依据不可追溯。先补主数据与比价证据链，再谈端到端自动化。',
+      kpis: [
+        { v: '12.6 天', l: '平均寻源周期', n: '仿真基线' },
+        { v: '23%', l: '供应商主数据重复', n: '仿真抽检' },
+        { v: '68%', l: '比价环节人工处理', n: '仿真访谈' }
+      ],
+      pains: [
+        { t: '供应商主数据分散', d: 'ERP、SRM、Excel 三套口径，重复供应商与失效资质导致比价失真。', s: 86, tag: '数据' },
+        { t: '寻源到比价串行', d: '需求、技术规格、询价、比价、审批串行，紧急采购绕过流程。', s: 78, tag: '流程' },
+        { t: '审批依据不可追溯', d: '比价理由与例外审批散落在邮件和聊天，审计时无法还原决策链。', s: 64, tag: '治理' }
+      ],
+      opps: [
+        { n: '供应商主数据智能清洗', impact: 84, effort: 32, d: '先统一口径，ROI 最高' },
+        { n: 'AI 询价 / 比价助手', impact: 78, effort: 54, d: '先做辅助，不自动定标' },
+        { n: '寻源流程数字孪生', impact: 68, effort: 46, d: '把例外与瓶颈可视化' }
+      ],
+      flow: ['需求', '寻源', '询价', '比价', '审批', '合同', '履约'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 天', t: '主数据与流程基线', d: '统一供应商口径，画出现状流程与例外。' },
+        { p: '31–60 天', t: '比价助手试点', d: '选 1 个品类，AI 做比价摘要与异常提示。' },
+        { p: '61–90 天', t: '寻源驾驶舱', d: '周期、例外、节约额进入管理视图。' },
+        { p: '90 天+', t: '规模复制', d: '按品类复制到更多事业部。' }
+      ]
+    },
+    production: {
+      label: '生产异常响应与质量闭环',
+      kicker: 'ABNORMAL TO ROOT CAUSE',
+      score: 41,
+      summary: '告警多、根因定位慢、处置经验留在个人手里。先把告警降噪与根因链做出来，再用智能体承接重复性处置，最后形成可审计的质量闭环。',
+      kpis: [
+        { v: '18.4 分钟', l: '平均告警确认', n: '仿真基线' },
+        { v: '37%', l: '告警为重复/噪声', n: '仿真抽检' },
+        { v: '52%', l: '根因依赖老师傅', n: '仿真访谈' }
+      ],
+      pains: [
+        { t: '告警噪声淹没真问题', d: 'DCS、SCADA、点检、MES 多源告警，缺少统一去重与分级。', s: 84, tag: '数据' },
+        { t: '根因定位靠经验', d: '现象、参数、设备、批次信息分散，年轻工程师难以快速还原根因链。', s: 80, tag: '知识' },
+        { t: '处置经验不留存', d: '处置过程在电话和对讲里，工单关闭后没有结构化复盘。', s: 67, tag: '组织' }
+      ],
+      opps: [
+        { n: '告警降噪与分级', impact: 86, effort: 36, d: '先减少无效打扰' },
+        { n: '根因链助手', impact: 80, effort: 58, d: 'RAG + 参数时序' },
+        { n: '处置知识库', impact: 70, effort: 42, d: '把老师傅经验结构化' }
+      ],
+      flow: ['监测', '告警', '派工', '根因', '处置', '验证', '归档'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 天', t: '告警基线', d: '统一告警口径，识别 Top 噪声源。' },
+        { p: '31–60 天', t: '根因助手试点', d: '选一条产线，做参数+知识检索。' },
+        { p: '61–90 天', t: '处置闭环', d: '工单、签批、复盘进入同一链路。' },
+        { p: '90 天+', t: '复制产线', d: '按装置/产线复制，形成标准包。' }
+      ]
+    },
+    service: {
+      label: '客服知识协同与新人上手',
+      kicker: 'KNOWLEDGE TO SERVICE',
+      score: 52,
+      summary: '知识散落在文档、工单和聊天里，新人靠问人，老员工靠记忆。先做统一知识与工单摘要，再做辅助应答和质检，避免直接上全自动客服。',
+      kpis: [
+        { v: '6.8 分钟', l: '平均首次响应', n: '仿真基线' },
+        { v: '41%', l: '重复问题占比', n: '仿真抽检' },
+        { v: '3.2 周', l: '新人独立上手', n: '仿真访谈' }
+      ],
+      pains: [
+        { t: '知识源分散', d: 'FAQ、产品文档、工单、群聊各一套，找不到最新版本。', s: 82, tag: '知识' },
+        { t: '工单升级全靠人', d: '分类、摘要、升级判断依赖个人经验，跨团队交接丢上下文。', s: 74, tag: '流程' },
+        { t: '新人训练不可复制', d: '带教靠师傅，缺少场景化练习与反馈。', s: 63, tag: '组织' }
+      ],
+      opps: [
+        { n: '统一知识助手', impact: 84, effort: 34, d: '先解决找得到' },
+        { n: '工单摘要与分类', impact: 76, effort: 44, d: '降低交接损耗' },
+        { n: '新人陪练', impact: 66, effort: 52, d: '场景化训练' }
+      ],
+      flow: ['咨询', '分类', '检索', '应答', '升级', '回访', '沉淀'],
+      bad: 3,
+      roadmap: [
+        { p: '0–30 天', t: '知识盘点', d: '建知识源清单与版本责任人。' },
+        { p: '31–60 天', t: '工单摘要试点', d: '选一个产品线，做摘要与推荐。' },
+        { p: '61–90 天', t: '新人陪练', d: '用真实工单做场景练习。' },
+        { p: '90 天+', t: '服务运营', d: '知识、工单、质检一条链。' }
+      ]
+    },
+    management: {
+      label: '跨部门经营分析与管理驾驶舱',
+      kicker: 'PROCESS TO DECISION',
+      score: 38,
+      summary: '指标口径不一致、报表靠人拼、问题发现滞后。先做指标语义层与流程挖掘，再做经营分析助手，让管理层看到同一套事实。',
+      kpis: [
+        { v: '9.5 天', l: '月度经营分析出数', n: '仿真基线' },
+        { v: '4 套', l: '同一指标口径', n: '仿真抽检' },
+        { v: '61%', l: '报表时间用于对数', n: '仿真访谈' }
+      ],
+      pains: [
+        { t: '指标口径不统一', d: '财务、业务、区域各一套口径，会上先对数再讨论问题。', s: 88, tag: '数据' },
+        { t: '问题发现滞后', d: '报表是月度的，异常在流程里已经发生很久。', s: 76, tag: '流程' },
+        { t: '分析依赖个人', d: '经营分析靠少数人拼 Excel，无法复用。', s: 69, tag: '组织' }
+      ],
+      opps: [
+        { n: '指标语义层', impact: 88, effort: 40, d: '先让数字可信' },
+        { n: '流程挖掘驾驶舱', impact: 78, effort: 56, d: '看见真实路径' },
+        { n: '经营分析助手', impact: 70, effort: 48, d: '自然语言问数' }
+      ],
+      flow: ['取数', '口径', '分析', '会议', '决策', '跟踪', '复盘'],
+      bad: 2,
+      roadmap: [
+        { p: '0–30 天', t: '指标盘点', d: '建指标字典与责任人。' },
+        { p: '31–60 天', t: '流程挖掘', d: '选一个核心流程看真实路径。' },
+        { p: '61–90 天', t: '驾驶舱试点', d: '让异常主动冒出来。' },
+        { p: '90 天+', t: '经营例会', d: '用同一套事实开会。' }
+      ]
+    }
+  };
+
+  var STEPS = [
+    { t: '读取输入', d: '问题描述、文件元数据、行业上下文', log: '已接收业务信号，建立诊断会话' },
+    { t: '脱敏与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感字段按演示规则遮蔽' },
+    { t: '流程还原', d: '抽取步骤、审批、例外与瓶颈', log: '流程路径还原完成，发现串行与例外节点' },
+    { t: '机会评估', d: '价值 × 可行性 × 数据就绪度', log: '机会评分完成，生成优先级排序' },
+    { t: '生成蓝图', d: '流程诊断工厂 输出步骤/Agent/数据产品', log: '蓝图生成完成，等待专家校准' },
+    { t: '形成报告', d: '汇总断点、机会与 90 天路线', log: '诊断摘要已生成，可导出或预约解读' }
+  ];
+
+  function esc(value){
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function formatBytes(bytes){
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add('on');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toast.classList.remove('on'); }, 2600);
+  }
+
+  function hideError(){ errorBox.classList.remove('on'); }
+
+  function showError(){ errorBox.classList.add('on'); }
+
+  function openDX(prefill){
+    if (prefill) question.value = prefill;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('dx-open');
+    setTimeout(function(){ question.focus(); }, 80);
+  }
+
+  function closeDX(){
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('dx-open');
+    if (state.timer) {
+      clearInterval(state.timer);
+      state.timer = null;
+      stage.classList.remove('running');
+    }
+  }
+
+  function resetDiagnosis(focus){
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    state.step = 0;
+    state.last = null;
+    overlay.classList.remove('is-done');
+    stage.classList.remove('running', 'done');
+    report.innerHTML = '';
+    pipeline.innerHTML = '';
+    logBox.innerHTML = '';
+    bar.style.width = '0%';
+    pct.textContent = '0';
+    hideError();
+    if (focus) setTimeout(function(){ question.focus(); }, 50);
+  }
+
+  function renderFiles(){
+    if (!state.files.length) { filesBox.innerHTML = ''; return; }
+    filesBox.innerHTML = state.files.map(function(file, index){
+      return '<div class="dx-file-row"><span>' + esc(file.name) + ' · ' + formatBytes(file.size) + '</span><button type="button" data-remove-file="' + index + '" aria-label="移除文件">×</button></div>';
+    }).join('');
+    $$('[data-remove-file]', filesBox).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.files.splice(Number(btn.getAttribute('data-remove-file')), 1);
+        renderFiles();
+      });
+    });
+  }
+
+  function uploadAllowed(){
+    var box = $('#dxAgree');
+    if (box && !box.checked) {
+      showToast('请先勾选上传授权与隐私提示');
+      box.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function addFiles(fileList){
+    if (!uploadAllowed()) return Promise.resolve();
+    var list = Array.prototype.slice.call(fileList || []);
+    if (!list.length) return Promise.resolve();
+    state.reading = state.reading.then(function(){
+      return Promise.all(list.map(function(file){
+        var duplicate = state.files.some(function(existing){
+          return existing.name === file.name && existing.size === file.size;
+        });
+        if (!duplicate) state.files.push(file);
+        var isText = /\.(txt|md|csv|json)$/i.test(file.name) || (file.type && file.type.indexOf('text/') === 0);
+        if (!isText || duplicate) return Promise.resolve();
+        if (file.text) {
+          return file.text().then(function(text){ state.fileText += '\n' + text.slice(0, 6000); }).catch(function(){});
+        }
+        return new Promise(function(resolve){
+          var reader = new FileReader();
+          reader.onload = function(){ state.fileText += '\n' + String(reader.result || '').slice(0, 6000); resolve(); };
+          reader.onerror = resolve;
+          reader.readAsText(file);
+        });
+      }));
+    }).then(function(){ renderFiles(); hideError(); });
+    return state.reading;
+  }
+
+  function detectScenario(){
+    var text = (question.value + ' ' + state.fileText + ' ' + state.files.map(function(f){ return f.name; }).join(' ')).toLowerCase();
+    var rules = [
+      { key: 'procurement', words: ['采购', '供应商', '寻源', '比价', '招投标', '合同', 'srm'] },
+      { key: 'production', words: ['生产', '产线', '设备', '质量', '告警', '根因', '工艺', 'mes', 'dcs'] },
+      { key: 'service', words: ['客服', '工单', '知识', '新人', '应答', '服务', 'faq'] },
+      { key: 'management', words: ['经营', '指标', '报表', '驾驶舱', '跨部门', '决策', '分析'] }
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      for (var j = 0; j < rules[i].words.length; j++) {
+        if (text.indexOf(rules[i].words[j]) !== -1) return rules[i].key;
+      }
+    }
+    var industry = $('#dxIndustry').value;
+    return INDUSTRY[industry] || 'procurement';
+  }
+
+  function renderPipeline(){
+    pipeline.innerHTML = STEPS.map(function(step, index){
+      return '<div class="dx-pipe-step" data-step="' + index + '"><div class="dx-pipe-num">' + String(index + 1).padStart(2, '0') + '</div><div><b>' + step.t + '</b><small>' + step.d + '</small></div><span class="dx-pipe-state">等待</span></div>';
+    }).join('');
+  }
+
+  function addLog(message, type){
+    var line = document.createElement('div');
+    line.className = type || '';
+    line.textContent = '[' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '] ' + message;
+    logBox.appendChild(line);
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  async function startDiagnosis(){
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    var text = question.value.trim();
+    if (!text && !state.files.length) { showError(); return; }
+    if (state.files.length && !uploadAllowed()) return;
+    hideError();
+    await state.reading;
+    state.question = text || '（仅使用上传资料）';
+    state.scenario = detectScenario();
+
+    stage.classList.remove('done');
+    stage.classList.add('running');
+    report.innerHTML = '';
+    renderPipeline();
+    logBox.innerHTML = '';
+    state.step = 0;
+    bar.style.width = '0%';
+    pct.textContent = '0';
+    addLog('诊断会话已建立 · 场景识别：' + SCENARIOS[state.scenario].label);
+    addLog('演示模式：文件仅本地读取，不上传；结果为仿真输出。', 'warn');
+    stage.scrollTop = 0;
+
+    var speed = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 260 : 900;
+    state.timer = setInterval(function(){
+      state.step += 1;
+      var index = state.step - 1;
+      var items = $$('.dx-pipe-step', pipeline);
+      items.forEach(function(item, i){
+        item.classList.toggle('on', i === index);
+        item.classList.toggle('done', i < index);
+        var status = $('.dx-pipe-state', item);
+        if (status) status.textContent = i < index ? '完成' : (i === index ? '处理中' : '等待');
+        if (status) status.classList.toggle('on', i === index);
+      });
+      var percent = Math.round((state.step / STEPS.length) * 100);
+      bar.style.width = percent + '%';
+      pct.textContent = String(percent);
+      addLog(STEPS[index].log, 'ok');
+      if (state.step >= STEPS.length) {
+        clearInterval(state.timer);
+        state.timer = null;
+        setTimeout(finishDiagnosis, 420);
+      }
+    }, speed);
+  }
+
+  function finishDiagnosis(){
+    stage.classList.remove('running');
+    stage.classList.add('done');
+    overlay.classList.add('is-done');
+    report.innerHTML = buildReport(SCENARIOS[state.scenario], state.question, state.files);
+    state.last = { scenario: SCENARIOS[state.scenario], question: state.question, files: state.files.slice() };
+    bindReport();
+    stage.scrollTop = 0;
+  }
+
+  function buildReport(scenario, userQuestion, files){
+    var fileNames = files.length ? files.map(function(f){ return f.name; }).join('、') : '未上传文件';
+    var kpis = scenario.kpis.map(function(k){
+      return '<div class="dx-kpi"><b>' + esc(k.v) + '</b><span>' + esc(k.l) + '</span><small>' + esc(k.n) + '</small></div>';
+    }).join('');
+    var pains = scenario.pains.map(function(p){
+      return '<div class="dx-pain-item"><div class="dx-pain-top"><b>' + esc(p.t) + '</b><span class="dx-tag">' + esc(p.tag) + '</span></div><p>' + esc(p.d) + '</p><div class="dx-sev"><i style="width:' + p.s + '%"></i></div></div>';
+    }).join('');
+    var dots = scenario.opps.map(function(o){
+      var x = Math.max(14, Math.min(86, o.effort));
+      var y = Math.max(14, Math.min(86, o.impact));
+      return '<div class="dx-dot" style="left:' + x + '%;bottom:' + y + '%"><span>' + esc(o.n) + '</span></div>';
+    }).join('');
+    var flow = scenario.flow.map(function(node, index){
+      var cls = index === scenario.bad ? 'bad' : (index === scenario.bad + 1 ? 'good' : '');
+      return '<span class="dx-node ' + cls + '">' + esc(node) + '</span>' + (index < scenario.flow.length - 1 ? '<span class="dx-arrow">›</span>' : '');
+    }).join('');
+    var road = scenario.roadmap.map(function(item){
+      return '<div class="dx-road-item"><b>' + esc(item.p) + '</b><strong>' + esc(item.t) + '</strong><small>' + esc(item.d) + '</small></div>';
+    }).join('');
+    var oppList = scenario.opps.map(function(o){
+      return '<div class="dx-pain-item"><div class="dx-pain-top"><b>' + esc(o.n) + '</b><span class="dx-tag">价值 ' + o.impact + '</span></div><p>' + esc(o.d) + ' · 落地难度 ' + o.effort + '/100</p></div>';
+    }).join('');
+
+    return '' +
+      '<div class="dx-report-head">' +
+        '<div><div class="dx-report-kicker">DIAGNOSTIC OUTPUT · 仿真报告</div><h2>' + esc(scenario.label) + '</h2><p>' + esc(scenario.summary) + '</p></div>' +
+        '<div class="dx-score"><div class="dx-ring" style="--v:' + scenario.score + '"><span><b>' + scenario.score + '</b><small>/100</small></span></div><label>AI 转型成熟度 · 仿真</label></div>' +
+      '</div>' +
+      '<div class="dx-kpis">' + kpis + '</div>' +
+      '<div class="dx-grid">' +
+        '<section class="dx-card"><h3>三个关键断点 <em>按影响排序</em></h3><div class="dx-pain">' + pains + '</div></section>' +
+        '<section class="dx-card"><h3>AI 机会矩阵 <em>价值 × 难度</em></h3><div class="dx-matrix"><span class="dx-axis-y">业务价值</span><span class="dx-axis-x">落地难度</span>' + dots + '</div><div class="dx-pain" style="margin-top:10px">' + oppList + '</div></section>' +
+        '<section class="dx-card"><h3>流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em></h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">演示输出：真实项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。</p></section>' +
+        '<section class="dx-card"><h3>90 天行动路线 <em>先易后难</em></h3><div class="dx-road">' + road + '</div></section>' +
+      '</div>' +
+      '<div class="dx-evidence"><b>证据与边界</b><p>输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。引擎：TD 业务痛点流程诊断工厂 规则诊断（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。</p></div>' +
+      '<div class="dx-actions"><button class="dx-btn primary" type="button" data-dx-action="appointment">预约专家解读 →</button><button class="dx-btn" type="button" data-dx-action="download">导出诊断摘要</button><button class="dx-btn" type="button" data-dx-action="copy">复制结论</button><button class="dx-btn" type="button" data-dx-action="reset">再诊断一次</button></div>' +
+      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">TD AI 诊断舱 · 由 TD 业务痛点流程诊断工厂 提供流程与本体引擎（国产化脱敏 · 演示）</p>';
+  }
+
+  function bindReport(){
+    var actions = $$('[data-dx-action]', report);
+    actions.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var action = btn.getAttribute('data-dx-action');
+        if (action === 'reset') { resetDiagnosis(true); return; }
+        if (action === 'appointment') { showToast('演示模式：正式版接入预约表单 / 企业微信 / 飞书。'); return; }
+        if (action === 'download') { downloadSummary(); return; }
+        if (action === 'copy') { copySummary(); return; }
+      });
+    });
+  }
+
+  function summaryText(){
+    if (!state.last) return '';
+    var s = state.last.scenario;
+    return 'TD AI 诊断舱 · 仿真诊断摘要\n' +
+      '场景：' + s.label + '\n' +
+      '问题：' + state.last.question + '\n' +
+      '成熟度：' + s.score + '/100（仿真）\n' +
+      '关键断点：' + s.pains.map(function(p){ return p.t; }).join('；') + '\n' +
+      'AI 机会：' + s.opps.map(function(o){ return o.n + '（价值 ' + o.impact + '/难度 ' + o.effort + '）'; }).join('；') + '\n' +
+      '90 天路线：' + s.roadmap.map(function(r){ return r.p + ' ' + r.t; }).join(' → ') + '\n' +
+      '边界：演示数据，不构成真实企业结论。\n';
+  }
+
+  function copySummary(){
+    var text = summaryText();
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast('诊断摘要已复制'); }).catch(function(){ showToast('复制失败，请手动选择文本'); });
+    } else {
+      var area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); showToast('诊断摘要已复制'); } catch (e) { showToast('复制失败，请手动选择文本'); }
+      document.body.removeChild(area);
+    }
+  }
+
+  function downloadSummary(){
+    if (!state.last) return;
+    var s = state.last.scenario;
+    var html = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>TD AI 诊断摘要</title><style>body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#0b1d3a;max-width:880px;margin:40px auto;padding:0 24px;line-height:1.65}h1{font-weight:500;letter-spacing:-.03em}h2{font-size:16px;margin-top:28px}small{color:#7d899d}.tag{display:inline-block;background:#eef3ff;color:#5b7cf0;border-radius:999px;padding:2px 8px;font-size:12px}li{margin:6px 0}.box{background:#f5f8ff;border:1px solid #e5ebf7;border-radius:12px;padding:14px 18px;margin:12px 0}</style><body>' +
+      '<div class="tag">TD AI 诊断舱 · 仿真摘要</div><h1>' + esc(s.label) + '</h1>' +
+      '<p><small>生成时间：' + esc(new Date().toLocaleString('zh-CN')) + ' · 输入：' + esc(state.last.question) + '</small></p>' +
+      '<h2>成熟度</h2><p><b>' + s.score + ' / 100</b>（仿真）</p>' +
+      '<h2>三个关键断点</h2><ul>' + s.pains.map(function(p){ return '<li><b>' + esc(p.t) + '</b>（' + esc(p.tag) + '）：' + esc(p.d) + '</li>'; }).join('') + '</ul>' +
+      '<h2>AI 机会</h2><ul>' + s.opps.map(function(o){ return '<li><b>' + esc(o.n) + '</b>：价值 ' + o.impact + ' / 难度 ' + o.effort + '。' + esc(o.d) + '</li>'; }).join('') + '</ul>' +
+      '<h2>90 天路线</h2><ul>' + s.roadmap.map(function(r){ return '<li><b>' + esc(r.p) + '</b> ' + esc(r.t) + '：' + esc(r.d) + '</li>'; }).join('') + '</ul>' +
+      '<div class="box"><b>边界：</b>本报告为离线演示的仿真输出，用于展示诊断体验，不构成对真实企业的结论。生产版需接入真实资料、专家校准与审计。</div>' +
+      '<p><small>TD AI 诊断舱 · TD 业务痛点流程诊断工厂 引擎（演示）</small></p></body></html>';
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'TD-AI诊断摘要-' + Date.now() + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showToast('诊断摘要已导出');
+  }
+
+  // Entry points
+  $$('[data-dx-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openDX(); });
+  });
+  $('#dxClose').addEventListener('click', closeDX);
+  overlay.addEventListener('click', function(event){ if (event.target === overlay) closeDX(); });
+  document.addEventListener('keydown', function(event){ if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeDX(); });
+
+  $('#dxHeroStart').addEventListener('click', function(){
+    var value = $('#dxHeroInput').value.trim();
+    if (value) question.value = value;
+    openDX();
+    setTimeout(startDiagnosis, 260);
+  });
+  $('#dxHeroUpload').addEventListener('click', function(){
+    openDX();
+    if (!uploadAllowed()) return;
+    setTimeout(function(){ fileInput.click(); }, 260);
+  });
+  $('#dxHeroInput').addEventListener('keydown', function(event){
+    if (event.key === 'Enter') { event.preventDefault(); $('#dxHeroStart').click(); }
+  });
+  $$('.dx-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){ question.value = chip.textContent; hideError(); question.focus(); });
+  });
+  $('#dxDrop').addEventListener('click', function(){ fileInput.click(); });
+  $('#dxDrop').addEventListener('keydown', function(event){
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); }
+  });
+  ['dragenter', 'dragover'].forEach(function(name){
+    $('#dxDrop').addEventListener(name, function(event){ event.preventDefault(); $('#dxDrop').classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function(name){
+    $('#dxDrop').addEventListener(name, function(event){ event.preventDefault(); $('#dxDrop').classList.remove('is-over'); });
+  });
+  $('#dxDrop').addEventListener('drop', function(event){
+    if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+  $('#dxStart').addEventListener('click', function(){ startDiagnosis(); });
+  question.addEventListener('input', hideError);
+  $('#dxIndustry').addEventListener('change', function(){ if (state.last) showToast('行业已切换，下一次诊断生效'); });
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('dx') === '1') {
+    setTimeout(function(){
+      openDX();
+      if (params.get('auto') === '1') {
+        question.value = question.value || '采购寻源周期长，供应商数据分散，比价和审批主要靠邮件';
+        setTimeout(startDiagnosis, 350);
+      }
+    }, 500);
+  }
+})();
+
+(function(){
+  'use strict';
+  var overlay = document.getElementById('dxLegal');
+  var body = document.getElementById('dxLegalBody');
+  var close = document.getElementById('dxLegalClose');
+  var LEGAL = {
+    terms: `
+      <h2>TD 网站用户协议（模板）</h2>
+      <div class="legal-note">生效日期：2026-12-21 · 运营主体：<span class="legal-placeholder">【待填写公司全称】</span> · 联系邮箱：chen.hongqiang@outlook.com<br>本模板用于产品与网站开发，不构成法律意见；正式发布前须由执业律师按运营主体、部署地区和业务模式审阅。</div>
+      <h3>1. 服务说明</h3>
+      <p>TD Consulting 梯递咨询（下称“TD”或“我们”）通过本网站提供 AI 诊断体验、咨询展示、资料下载与预约入口。诊断舱的演示结果为仿真输出，用于展示方法与体验，不构成对任何企业的正式诊断、审计、法律、财务或投资意见。</p>
+      <h3>2. 使用条件</h3>
+      <p>您应具备与所从事行为相适应的民事行为能力。您不得利用本网站从事违法、侵权、攻击、爬取、逆向工程、批量注册、虚假信息、侵犯他人知识产权或商业秘密等行为。</p>
+      <h3>3. 上传资料</h3>
+      <p>您只能上传您拥有合法权利或已获得充分授权的资料。上传即表示您授权 TD 为提供诊断/咨询目的进行处理，具体见《上传与保密提示》与《隐私政策》。请勿上传与诊断无关的敏感个人信息、国家秘密、核心商业秘密或受法律限制的数据。</p>
+      <h3>4. 知识产权</h3>
+      <p>本网站及其中的文字、图形、界面、方法论、诊断模板、报告结构、软件、商标与标识归 TD 或其许可方所有。未经书面许可，不得复制、修改、分发、商用、反向工程、抓取或用于训练同类产品。具体见《知识产权与品牌声明》。</p>
+      <h3>5. 演示与免责</h3>
+      <p>本网站 Demo 为离线仿真，文件默认不上传；诊断评分、周期、比例、机会与路线均为演示数据。TD 不对 demo 结果的准确性、完整性、适销性、特定用途适用性作保证。正式咨询以双方签署的合同、SOW、NDA/DPA 为准。</p>
+      <h3>6. 责任限制</h3>
+      <p>在法律允许的最大范围内，TD 不对因使用或无法使用本网站产生的间接、附带、特殊、惩罚性或后果性损失承担责任。若适用法律不允许上述限制，则以法律规定为准。</p>
+      <h3>7. 第三方链接与服务</h3>
+      <p>本网站可能包含第三方预约、表单、视频或代码托管链接。第三方服务由其各自条款与隐私政策约束，TD 不控制其内容与数据处理行为。</p>
+      <h3>8. 协议变更与终止</h3>
+      <p>我们可能更新本协议并在网站公布。若您继续使用，视为接受更新版本。若您违反本协议，我们可限制或终止访问。</p>
+      <h3>9. 适用法律与争议</h3>
+      <p>本协议适用中华人民共和国法律（不含冲突法）。争议应先友好协商；协商不成，提交 <span class="legal-placeholder">【运营主体所在地】</span> 有管辖权的人民法院。</p>
+      <h3>10. 联系方式</h3>
+      <p>TD Consulting 梯递咨询 · 创始人 Richard Chen · chen.hongqiang@outlook.com</p>
+    `,
+    privacy: `
+      <h2>TD 隐私政策（模板）</h2>
+      <div class="legal-note">本模板按“最小必要、目的限定、知情同意、可删除”原则起草；正式版须结合《个人信息保护法》、部署地区法律与真实数据流由律师审阅。</div>
+      <h3>1. 我们收集什么</h3>
+      <ul>
+        <li><b>您主动提供：</b>问题描述、姓名、公司、职务、邮箱、电话（仅在您选择预约/留资时）。</li>
+        <li><b>您上传的资料：</b>演示模式默认只在浏览器本地读取，不上传服务器；正式版如启用上传，将另行提示并取得同意。</li>
+        <li><b>技术信息：</b>浏览器类型、设备、访问时间、页面事件（如启用隐私友好的统计）。</li>
+      </ul>
+      <h3>2. 使用目的</h3>
+      <p>用于生成诊断报告、回应咨询、改进产品与服务质量、保障安全与审计。未经单独同意，不将您的信息用于营销骚扰或出售给第三方。</p>
+      <h3>3. 处理依据</h3>
+      <p>包括您的同意、履行合同/服务所必需、履行法定义务、应对紧急情况等。涉及敏感个人信息、向第三方提供或跨境传输时，我们将依法取得单独同意并告知必要信息。</p>
+      <h3>4. 存储与保留</h3>
+      <p>我们仅在实现目的所需的最短期限内保留，法律法规另有要求的除外。演示模式不存储上传文件；正式版的保留期限、删除机制与备份策略以具体服务说明/DPA 为准。</p>
+      <h3>5. 共享与委托处理</h3>
+      <p>我们可能使用云服务、模型服务、邮件/预约服务等受托方，并与其签署数据处理/保密条款。除法律要求或您同意外，不向无关第三方提供您的个人信息。</p>
+      <h3>6. 安全措施</h3>
+      <p>采取访问控制、最小权限、加密传输、脱敏、审计、备份与应急响应等措施。互联网环境不存在绝对安全，请勿上传与诊断无关的敏感信息。</p>
+      <h3>7. 您的权利</h3>
+      <p>您可请求访问、更正、删除、撤回同意、限制处理、获取副本或投诉。请通过下方联系方式提出；我们将在法律规定的期限内响应。</p>
+      <h3>8. 未成年人</h3>
+      <p>本网站面向企业与专业人士，不面向未成年人。若发现未成年人信息，我们将依法删除。</p>
+      <h3>9. 跨境传输</h3>
+      <p>如涉及跨境，我们将依法进行安全评估/标准合同/认证，并另行告知。演示版建议不涉及跨境传输。</p>
+      <h3>10. 更新与联系</h3>
+      <p>政策更新将在网站公布。联系：<span class="legal-placeholder">【运营主体】</span> · <span class="legal-placeholder">【隐私负责人邮箱】</span>。</p>
+    `,
+    upload: `
+      <h2>上传资料与保密提示（模板）</h2>
+      <div class="legal-note">这段应放在上传按钮旁，作为明确、单独、可撤回的提示；不要默认勾选，不要用“继续即同意”替代必要的单独同意。</div>
+      <h3>1. 您的确认</h3>
+      <p>您确认：您对上传资料拥有合法权利或已获得权利人充分授权；上传不侵犯任何第三方的知识产权、商业秘密、个人信息或其他权益；资料不含国家秘密、核心商业秘密或法律禁止提供的内容。</p>
+      <h3>2. 授权范围</h3>
+      <p>您同意 TD 仅为实现本次诊断、咨询或您请求的服务目的，对资料进行读取、解析、脱敏、分析、生成报告与必要的质量复核。除法律要求或您另行同意外，不用于其他目的。</p>
+      <h3>3. 保密</h3>
+      <p>TD 将按不低于行业合理标准保护您的资料，限制访问人员，要求接触人员承担保密义务。正式项目可签署双向 NDA 与数据处理协议（DPA）。</p>
+      <h3>4. 演示模式</h3>
+      <p>本页面为离线仿真：文件只在您的浏览器本地读取，不上传 TD 服务器；刷新或关闭页面后不保留。请勿在演示模式上传真实敏感资料。该同意不构成正式咨询合同；正式合作以双方签署的书面协议、SOW、NDA/DPA 为准。</p>
+      <h3>5. 保留与删除</h3>
+      <p>正式版的保留期限、删除方式、备份与审计要求以合同/DPA 为准。您可请求提前删除；法律要求保留的除外。</p>
+      <h3>6. 联系方式</h3>
+      <p>如对上传、保密或删除有疑问，请联系：<span class="legal-placeholder">【运营主体】</span> · <span class="legal-placeholder">【保密/隐私负责人邮箱】</span>。</p>
+    `,
+    ip: `
+      <h2>知识产权与品牌声明</h2>
+      <div class="legal-note">这是“保留所有权利”的专有声明，不是 MIT/开源许可证。MIT 允许他人自由使用、修改、分发；商业咨询产品不应默认采用 MIT。</div>
+      <h3>1. 版权</h3>
+      <p>© 2026 TD Consulting 梯递咨询. All rights reserved. 本网站的文字、图形、界面、交互、诊断方法、报告模板、评分体系、软件代码、数据结构、文档与案例内容，受著作权法及国际公约保护。</p>
+      <h3>2. 商标与标识</h3>
+      <p>TD、TD Consulting、梯递咨询、TD AI 诊断舱、TD 业务痛点流程诊断工厂、TD 转型工厂及相关图形/标识为 TD 的商标或商业标识（以实际注册为准）。未经书面许可，不得使用、模仿、混淆或注册相同/近似标识。</p>
+      <h3>3. 专有许可</h3>
+      <p>除另有书面协议外，本网站仅授予您为浏览与评估服务而进行的有限、可撤回、非独占、不可转让的使用许可。您不得复制、修改、分发、出租、出售、商用、反向工程、反编译、抓取、批量下载、用于训练同类模型或创建衍生作品。</p>
+      <h3>4. 想法与商业秘密</h3>
+      <p>著作权保护表达，不保护抽象想法。方法论、评分权重、诊断流程、客户名单、未公开数据等，TD 通过商业秘密、NDA、访问控制、水印、审计与合同进行保护；符合条件的可申请专利。</p>
+      <h3>5. 授权请求</h3>
+      <p>如需引用、转载、合作、二次开发或商业使用，请先取得书面许可：chen.hongqiang@outlook.com。未经许可的使用，我们将依法追究。</p>
+      <h3>6. 侵权投诉</h3>
+      <p>如认为本网站内容侵犯您的权利，请提供权属证明、侵权链接与联系方式，我们将依法处理。</p>
+    `
+  };
+
+  function openLegal(key){
+    body.innerHTML = LEGAL[key] || LEGAL.terms;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('dx-open');
+    setTimeout(function(){ close.focus(); }, 60);
+  }
+  function closeLegal(){
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (!document.getElementById('dxOverlay').classList.contains('is-open')) {
+      document.body.classList.remove('dx-open');
+    }
+  }
+  document.addEventListener('click', function(event){
+    var trigger = event.target.closest('[data-legal]');
+    if (!trigger) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openLegal(trigger.getAttribute('data-legal'));
+  });
+  close.addEventListener('click', closeLegal);
+  overlay.addEventListener('click', function(event){ if (event.target === overlay) closeLegal(); });
+  document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeLegal();
+  });
+})();
+</script>
+</body>
+</html>
