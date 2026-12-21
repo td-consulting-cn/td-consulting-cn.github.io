@@ -2,6 +2,17 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.2] - 2026-12-21
+
+### Changed
+
+- Rebuilt the "AI-native" capability graph with readable labels, larger nodes, dashed flow links and pulse/glow animation.
+- Removed mobile clipping and oversized SVG scaling from the capability graph.
+- Replaced public "国产化脱敏引擎" wording with brand-forward "TD Consulting methodology and proprietary diagnostic capabilities".
+- Replaced the public preview/legal-entity placeholder with a confident brand statement.
+- Replaced public "脱敏/引擎/模仿" wording with "安全处理/诊断方法/品牌保护".
+- Updated legal modal operating entity to TD Consulting 梯递咨询.
+
 ## [1.3.1] - 2026-12-21
 
 ### Fixed

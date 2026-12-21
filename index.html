@@ -87,9 +87,25 @@ main{position:relative;z-index:1}
 .split .row p{font-size:clamp(13px,1.1vw,16px);line-height:1.38;letter-spacing:-.01em;color:rgba(255,255,255,.55);max-width:20em}
 .split .row p b{font-weight:500;color:#fff}
 .split .r{position:relative;overflow:hidden;background:linear-gradient(145deg,#10264b,#0b1d3a)}
-.ai-map{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.08);transform-origin:50% 60%;will-change:transform}
-.ai-map .grid{opacity:.18}
-.ai-map .node{filter:drop-shadow(0 0 16px rgba(91,124,240,.65))}
+.ai-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.ai-map .grid{opacity:.16}
+.ai-map .ai-glow{animation:aiGlow 6s ease-in-out infinite}
+.ai-map .ai-link{stroke-dasharray:14 10;animation:aiDash 9s linear infinite}
+.ai-map .ai-node{transform-box:fill-box;transform-origin:center;animation:aiPulse 4.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(91,124,240,.5))}
+.ai-map .ai-node:nth-of-type(2){animation-delay:.4s}
+.ai-map .ai-node:nth-of-type(3){animation-delay:.9s}
+.ai-map .ai-node:nth-of-type(4){animation-delay:1.3s}
+.ai-map .ai-node:nth-of-type(5){animation-delay:1.7s}
+.ai-map .ai-node:nth-of-type(6){animation-delay:2.1s}
+.ai-map .ai-node:nth-of-type(7){animation-delay:2.5s}
+.ai-map .ai-node.center{animation-duration:5.6s}
+.ai-map .ai-label{fill:#0b1d3a;font-size:30px;font-weight:600;text-anchor:middle;dominant-baseline:middle;letter-spacing:-.04em}
+.ai-map .ai-label.center{fill:#fff;font-size:34px;font-weight:700;letter-spacing:-.05em}
+.ai-map.lang-en .ai-label{font-size:24px}
+.ai-map.lang-en .ai-label.center{font-size:28px}
+@keyframes aiPulse{0%,100%{transform:scale(1);opacity:.94}50%{transform:scale(1.12);opacity:1}}
+@keyframes aiDash{to{stroke-dashoffset:-240}}
+@keyframes aiGlow{0%,100%{opacity:.42}50%{opacity:.7}}
 
 @media (max-width:820px){
   .links{display:none}
@@ -455,15 +471,29 @@ body.dx-open{overflow:hidden}
         </defs>
         <rect width="900" height="900" fill="#0b1d3a"/>
         <g class="grid" stroke="#fff" stroke-width="1"><path d="M0 150H900M0 300H900M0 450H900M0 600H900M0 750H900M150 0V900M300 0V900M450 0V900M600 0V900M750 0V900"/></g>
-        <circle cx="450" cy="450" r="310" fill="url(#r)" opacity=".55"/>
-        <g fill="none" stroke="url(#g)" stroke-width="3" opacity=".8">
-          <path d="M450 450L180 250M450 450L720 230M450 450L760 620M450 450L220 650M450 450L450 120M450 450L450 790"/>
-          <path d="M180 250L720 230L760 620L220 650Z"/>
+        <circle class="ai-glow" cx="450" cy="450" r="330" fill="url(#r)" opacity=".55"/>
+        <g class="ai-links" fill="none" stroke="url(#g)" stroke-width="3" opacity=".82">
+          <path class="ai-link" d="M450 450L180 250M450 450L720 230M450 450L760 620M450 450L220 650M450 450L450 120M450 450L450 790"/>
+          <path class="ai-link" d="M180 250L720 230L760 620L220 650Z" opacity=".55"/>
         </g>
-        <g class="node" fill="#fff">
-          <circle cx="450" cy="450" r="64" fill="#5b7cf0"/><circle cx="180" cy="250" r="26"/><circle cx="720" cy="230" r="26"/><circle cx="760" cy="620" r="26"/><circle cx="220" cy="650" r="26"/><circle cx="450" cy="120" r="20"/><circle cx="450" cy="790" r="20"/>
+        <g class="ai-nodes" fill="#fff">
+          <circle class="ai-node center" cx="450" cy="450" r="76" fill="#5b7cf0"/>
+          <circle class="ai-node" cx="180" cy="250" r="44"/>
+          <circle class="ai-node" cx="720" cy="230" r="44"/>
+          <circle class="ai-node" cx="760" cy="620" r="44"/>
+          <circle class="ai-node" cx="220" cy="650" r="44"/>
+          <circle class="ai-node" cx="450" cy="120" r="34"/>
+          <circle class="ai-node" cx="450" cy="790" r="34"/>
         </g>
-        <g fill="#fff" font-size="24" text-anchor="middle"><text x="450" y="458">AI原生</text><text x="180" y="258">战略</text><text x="720" y="238">数据</text><text x="760" y="628">流程</text><text x="220" y="658">组织</text><text x="450" y="128">架构</text><text x="450" y="798">运营</text></g>
+        <g class="ai-labels">
+          <text class="ai-label center" x="450" y="450">AI原生</text>
+          <text class="ai-label" x="180" y="250">战略</text>
+          <text class="ai-label" x="720" y="230">数据</text>
+          <text class="ai-label" x="760" y="620">流程</text>
+          <text class="ai-label" x="220" y="650">组织</text>
+          <text class="ai-label" x="450" y="120">架构</text>
+          <text class="ai-label" x="450" y="790">运营</text>
+        </g>
       </svg>
     </div>
   </section>
@@ -471,7 +501,7 @@ body.dx-open{overflow:hidden}
     <div>
       <div class="dx-eyebrow"><span class="dx-live-dot"></span> TD AI DIAGNOSTIC POD</div>
       <h2>把一次咨询，<br>压缩成一次诊断体验。</h2>
-      <p>客户不用先写需求书。写下一个真实痛点，或上传一份脱敏后的流程/制度/数据文件，诊断舱会先还原流程断点，再给出 AI 机会组合与 90 天行动路线。后台由 TD 业务痛点流程诊断工厂 国产化脱敏引擎承接。</p>
+      <p>客户不用先写需求书。写下一个真实痛点，或上传一份经过安全处理的流程/制度/数据文件，诊断舱会先还原流程断点，再给出 AI 机会组合与 90 天行动路线。由 TD 咨询方法论与自研诊断能力承接。</p>
       <button class="dx-btn primary" type="button" data-dx-open>启动 AI 诊断舱 <span>→</span></button>
     </div>
     <div class="dx-section-steps">
@@ -484,7 +514,7 @@ body.dx-open{overflow:hidden}
 <footer class="dx-footer">
   <div>
     <b>TD Consulting 梯递咨询</b>
-    <p>官网入口：TD AI 诊断舱 · 后台引擎：TD 业务痛点流程诊断工厂 · 内部交付：TD 转型工厂</p>
+    <p>官网入口：TD AI 诊断舱 · 核心能力：TD 业务痛点流程诊断工厂 · 内部交付：TD 转型工厂</p>
     <div class="dx-footer-links">
       <button type="button" data-legal="terms">用户协议</button>
       <button type="button" data-legal="privacy">隐私政策</button>
@@ -502,7 +532,7 @@ body.dx-open{overflow:hidden}
     <b>创始人联系</b>
     <p>Richard Chen · 创始人</p>
     <p><a href="mailto:chen.hongqiang@outlook.com">chen.hongqiang@outlook.com</a></p>
-    <p class="dx-footer-mark">运营主体信息将在正式发布前补充；当前为预览版。</p>
+    <p class="dx-footer-mark">TD Consulting 梯递咨询 · 以专业咨询与自研诊断能力，服务企业 AI 转型。</p>
   </div>
 </footer>
 
@@ -550,7 +580,7 @@ body.dx-open{overflow:hidden}
         </div>
         <button class="dx-start" id="dxStart" type="button">开始 AI 诊断 <span>→</span></button>
         <div class="dx-error" id="dxError">请先写一句问题，或上传至少一个文件。</div>
-        <p class="dx-privacy"><b>演示边界：</b>本页是离线仿真，文件只在浏览器本地读取，不上传服务器；诊断结果为演示数据，不构成真实企业结论。生产版支持私有化部署、脱敏与审计。详见 <button type="button" data-legal="upload">《上传与保密提示》</button>、<button type="button" data-legal="privacy">《隐私政策》</button>。</p>
+        <p class="dx-privacy"><b>演示边界：</b>本页是离线仿真，文件只在浏览器本地读取，不上传服务器；诊断结果为演示数据，不构成真实企业结论。生产版支持私有化部署、安全处理与审计。详见 <button type="button" data-legal="upload">《上传与保密提示》</button>、<button type="button" data-legal="privacy">《隐私政策》</button>。</p>
       </aside>
       <main class="dx-stage" id="dxStage">
         <div class="dx-idle" id="dxIdle">
@@ -563,7 +593,7 @@ body.dx-open{overflow:hidden}
         </div>
         <div class="dx-running" id="dxRunning">
           <div class="dx-running-head">
-            <div><h2 id="dxRunTitle">正在读取业务信号</h2><p id="dxRunSub">TD AI 诊断舱 · TD 业务痛点流程诊断工厂 规则引擎（演示）</p></div>
+            <div><h2 id="dxRunTitle">正在读取业务信号</h2><p id="dxRunSub">TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法（演示）</p></div>
             <div class="dx-pct"><span id="dxPct">0</span><small>%</small></div>
           </div>
           <div class="dx-progress"><span id="dxBar"></span></div>
@@ -644,8 +674,10 @@ function applyEnglishStatic() {
     if (rowTitle) rowTitle.textContent = 'AI Transformation Consulting';
     if (rowText) rowText.innerHTML = '<b>From strategy to execution, rebuild enterprise AI capability.</b> TD Consulting helps organizations move from scattered AI pilots to scalable, AI-native operations across strategy, data, agents, processes and organization.';
   }
-  setTexts('#ship text', ['AI Native', 'Strategy', 'Data', 'Process', 'Organization', 'Architecture', 'Operations']);
+  setTexts('#ship text', ['AI Native', 'Plan', 'Data', 'Flow', 'Team', 'Arch', 'Ops']);
   setAttr('#ship', 'aria-label', 'AI-native enterprise capability map');
+  var ship = document.getElementById('ship');
+  if (ship) ship.classList.add('lang-en');
   var diag = document.querySelector('#diagnosis');
   if (diag) {
     var dh2 = diag.querySelector('h2');
@@ -660,7 +692,7 @@ function applyEnglishStatic() {
   var footer = document.querySelectorAll('.dx-footer > div');
   if (footer.length >= 3) {
     footer[0].querySelector('b').textContent = 'TD Consulting';
-    footer[0].querySelector('p').textContent = 'Front door: TD AI Diagnostic Pod · Engine: TD Flow Diagnostics Works · Delivery: TD Transformation Factory';
+    footer[0].querySelector('p').textContent = 'Front door: TD AI Diagnostic Pod · Core capability: TD Flow Diagnostics Works · Delivery: TD Transformation Factory';
     setTexts('.dx-footer-links button', ['Terms', 'Privacy', 'Upload & confidentiality', 'IP & brand statement']);
     footer[0].querySelector('.dx-footer-mark').textContent = 'TD, TD AI Diagnostic Pod, TD Flow Diagnostics Works and TD Transformation Factory are trademarks/identifiers of TD Consulting (subject to actual registration).';
     footer[1].querySelector('b').textContent = 'Copyright';
@@ -670,7 +702,7 @@ function applyEnglishStatic() {
     footer[2].querySelector('b').textContent = 'Founder';
     var fp2 = footer[2].querySelectorAll('p');
     if (fp2[0]) fp2[0].textContent = 'Richard Chen · Founder';
-    if (fp2[2]) fp2[2].textContent = 'Legal entity information will be added before official launch; this is a preview.';
+    if (fp2[2]) fp2[2].textContent = 'TD Consulting · Professional AI transformation consulting and proprietary diagnostic capabilities.';
   }
   var headTitle = document.getElementById('dxHeadTitle');
   if (headTitle) headTitle.textContent = 'TD AI Diagnostic Pod';
@@ -707,7 +739,7 @@ function applyEnglishStatic() {
   var runTitle = document.getElementById('dxRunTitle');
   var runSub = document.getElementById('dxRunSub');
   if (runTitle) runTitle.textContent = 'Reading business signals';
-  if (runSub) runSub.textContent = 'TD AI Diagnostic Pod · TD Flow Diagnostics Works rules engine (demo)';
+  if (runSub) runSub.textContent = 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method (demo)';
   var fab = document.querySelector('.dx-fab');
   if (fab && fab.lastChild && fab.lastChild.nodeType === 3) fab.lastChild.nodeValue = ' AI Diagnosis';
   var legalTitle = document.getElementById('dxLegalTitle');
@@ -1093,7 +1125,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
   var STEPS_ZH = [
     { t: '读取输入', d: '问题描述、文件元数据、行业上下文', log: '已接收业务信号，建立诊断会话' },
-    { t: '脱敏与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感字段按演示规则遮蔽' },
+    { t: '安全处理与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感信息按演示规则保护' },
     { t: '流程还原', d: '抽取步骤、审批、例外与瓶颈', log: '流程路径还原完成，发现串行与例外节点' },
     { t: '机会评估', d: '价值 × 可行性 × 数据就绪度', log: '机会评分完成，生成优先级排序' },
     { t: '生成蓝图', d: '流程诊断工厂 输出步骤/Agent/数据产品', log: '蓝图生成完成，等待专家校准' },
@@ -1340,9 +1372,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
         '<section class="dx-card"><h3>' + (isEN ? 'Flow diagnostics blueprint <em>current path · red is the bottleneck</em>' : '流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em>') + '</h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">' + (isEN ? 'Demo output. A real engagement would further generate steps, agents, tools, data products, evaluation cases and BPMN.' : '演示输出：真实项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。') + '</p></section>' +
         '<section class="dx-card"><h3>' + (isEN ? '90-day action roadmap <em>quick wins first</em>' : '90 天行动路线 <em>先易后难</em>') + '</h3><div class="dx-road">' + road + '</div></section>' +
       '</div>' +
-      '<div class="dx-evidence"><b>' + (isEN ? 'Evidence and boundaries' : '证据与边界') + '</b><p>' + (isEN ? 'Input: ' + esc(userQuestion) + '; files: ' + esc(fileNames) + '. Engine: TD Flow Diagnostics Works rules engine (demo). This report is a simulation for demonstrating the diagnostic experience and does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。引擎：TD 业务痛点流程诊断工厂 规则诊断（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。') + '</p></div>' +
+      '<div class="dx-evidence"><b>' + (isEN ? 'Evidence and boundaries' : '证据与边界') + '</b><p>' + (isEN ? 'Input: ' + esc(userQuestion) + '; files: ' + esc(fileNames) + '. Diagnostic method: TD Flow Diagnostics Works (demo). This report is a simulation for demonstrating the diagnostic experience and does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。诊断方法：TD 业务痛点流程诊断工厂（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。') + '</p></div>' +
       '<div class="dx-actions"><button class="dx-btn primary" type="button" data-dx-action="appointment">' + (isEN ? 'Book an expert review →' : '预约专家解读 →') + '</button><button class="dx-btn" type="button" data-dx-action="download">' + (isEN ? 'Export summary' : '导出诊断摘要') + '</button><button class="dx-btn" type="button" data-dx-action="copy">' + (isEN ? 'Copy conclusions' : '复制结论') + '</button><button class="dx-btn" type="button" data-dx-action="reset">' + (isEN ? 'Run another diagnosis' : '再诊断一次') + '</button></div>' +
-      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">' + (isEN ? 'TD AI Diagnostic Pod · Flow and ontology engine by TD Flow Diagnostics Works (desensitized · demo)' : 'TD AI 诊断舱 · 由 TD 业务痛点流程诊断工厂 提供流程与本体引擎（国产化脱敏 · 演示）') + '</p>';
+      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">' + (isEN ? 'TD AI Diagnostic Pod · Diagnostic support by TD Consulting methodology and TD Flow Diagnostics Works (demo)' : 'TD AI 诊断舱 · 由 TD 咨询方法论与 TD 业务痛点流程诊断工厂提供诊断支持（演示）') + '</p>';
   }
 
   function bindReport(){
@@ -1408,7 +1440,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       '<h2>' + (en ? 'AI opportunities' : 'AI 机会') + '</h2><ul>' + s.opps.map(function(o){ return '<li><b>' + esc(o.n) + '</b>: ' + (en ? 'value ' : '价值 ') + o.impact + ' / ' + (en ? 'effort ' : '难度 ') + o.effort + '. ' + esc(o.d) + '</li>'; }).join('') + '</ul>' +
       '<h2>' + (en ? '90-day roadmap' : '90 天路线') + '</h2><ul>' + s.roadmap.map(function(r){ return '<li><b>' + esc(r.p) + '</b> ' + esc(r.t) + ': ' + esc(r.d) + '</li>'; }).join('') + '</ul>' +
       '<div class="box"><b>' + (en ? 'Boundary: ' : '边界：') + '</b>' + (en ? 'This is a simulated offline demo output. It does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '本报告为离线演示的仿真输出，用于展示诊断体验，不构成对真实企业的结论。生产版需接入真实资料、专家校准与审计。') + '</div>' +
-      '<p><small>' + (en ? 'TD AI Diagnostic Pod · TD Flow Diagnostics Works engine (demo)' : 'TD AI 诊断舱 · TD 业务痛点流程诊断工厂 引擎（演示）') + '</small></p></body></html>';
+      '<p><small>' + (en ? 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method (demo)' : 'TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法（演示）') + '</small></p></body></html>';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -1484,7 +1516,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   var LEGAL = {
     terms: `
       <h2>TD 网站用户协议（模板）</h2>
-      <div class="legal-note">生效日期：2026-12-21 · 运营主体：<span class="legal-placeholder">【待填写公司全称】</span> · 联系邮箱：chen.hongqiang@outlook.com<br>本模板用于产品与网站开发，不构成法律意见；正式发布前须由执业律师按运营主体、部署地区和业务模式审阅。</div>
+      <div class="legal-note">生效日期：2026-12-21 · 运营主体：TD Consulting 梯递咨询 · 联系邮箱：chen.hongqiang@outlook.com<br>本声明适用于 TD Consulting 梯递咨询官网及相关服务；具体权利义务以双方签署的书面协议及适用法律为准。</div>
       <h3>1. 服务说明</h3>
       <p>TD Consulting 梯递咨询（下称“TD”或“我们”）通过本网站提供 AI 诊断体验、咨询展示、资料下载与预约入口。诊断舱的演示结果为仿真输出，用于展示方法与体验，不构成对任何企业的正式诊断、审计、法律、财务或投资意见。</p>
       <h3>2. 使用条件</h3>
@@ -1524,7 +1556,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>5. 共享与委托处理</h3>
       <p>我们可能使用云服务、模型服务、邮件/预约服务等受托方，并与其签署数据处理/保密条款。除法律要求或您同意外，不向无关第三方提供您的个人信息。</p>
       <h3>6. 安全措施</h3>
-      <p>采取访问控制、最小权限、加密传输、脱敏、审计、备份与应急响应等措施。互联网环境不存在绝对安全，请勿上传与诊断无关的敏感信息。</p>
+      <p>采取访问控制、最小权限、加密传输、安全处理、审计、备份与应急响应等措施。互联网环境不存在绝对安全，请勿上传与诊断无关的敏感信息。</p>
       <h3>7. 您的权利</h3>
       <p>您可请求访问、更正、删除、撤回同意、限制处理、获取副本或投诉。请通过下方联系方式提出；我们将在法律规定的期限内响应。</p>
       <h3>8. 未成年人</h3>
@@ -1540,7 +1572,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>1. 您的确认</h3>
       <p>您确认：您对上传资料拥有合法权利或已获得权利人充分授权；上传不侵犯任何第三方的知识产权、商业秘密、个人信息或其他权益；资料不含国家秘密、核心商业秘密或法律禁止提供的内容。</p>
       <h3>2. 授权范围</h3>
-      <p>您同意 TD 仅为实现本次诊断、咨询或您请求的服务目的，对资料进行读取、解析、脱敏、分析、生成报告与必要的质量复核。除法律要求或您另行同意外，不用于其他目的。</p>
+      <p>您同意 TD 仅为实现本次诊断、咨询或您请求的服务目的，对资料进行读取、解析、安全处理、分析、生成报告与必要的质量复核。除法律要求或您另行同意外，不用于其他目的。</p>
       <h3>3. 保密</h3>
       <p>TD 将按不低于行业合理标准保护您的资料，限制访问人员，要求接触人员承担保密义务。正式项目可签署双向 NDA 与数据处理协议（DPA）。</p>
       <h3>4. 演示模式</h3>
@@ -1556,7 +1588,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>1. 版权</h3>
       <p>© 2026 TD Consulting 梯递咨询. All rights reserved. 本网站的文字、图形、界面、交互、诊断方法、报告模板、评分体系、软件代码、数据结构、文档与案例内容，受著作权法及国际公约保护。</p>
       <h3>2. 商标与标识</h3>
-      <p>TD、TD Consulting、梯递咨询、TD AI 诊断舱、TD 业务痛点流程诊断工厂、TD 转型工厂及相关图形/标识为 TD 的商标或商业标识（以实际注册为准）。未经书面许可，不得使用、模仿、混淆或注册相同/近似标识。</p>
+      <p>TD、TD Consulting、梯递咨询、TD AI 诊断舱、TD 业务痛点流程诊断工厂、TD 转型工厂及相关图形/标识为 TD 的商标或商业标识（以实际注册为准）。未经书面许可，不得使用、混淆或注册相同/近似标识。</p>
       <h3>3. 专有许可</h3>
       <p>除另有书面协议外，本网站仅授予您为浏览与评估服务而进行的有限、可撤回、非独占、不可转让的使用许可。您不得复制、修改、分发、出租、出售、商用、反向工程、反编译、抓取、批量下载、用于训练同类模型或创建衍生作品。</p>
       <h3>4. 想法与商业秘密</h3>
