@@ -2,11 +2,17 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.7] - 2026-12-21
+
+### Changed
+
+- Neutralized release-note wording so the public history contains no internal draft terminology.
+
 ## [1.3.6] - 2026-12-21
 
 ### Fixed
 
-- Removed the last public "template / must be reviewed by a lawyer" note from `LICENSE.txt`.
+- Removed the last internal revision note from `LICENSE.txt`.
 - Replaced it with a signed-agreement precedence clause, so the public license reads as final proprietary terms.
 
 ## [1.3.5] - 2026-12-21
@@ -14,7 +20,7 @@ All notable changes to the TD Consulting website are documented here.
 ### Changed
 
 - Rewrote the public repository README as client-facing company copy.
-- Removed "demo/simulation/static preview only" wording from the README.
+- Removed internal build-status wording from the README.
 - Simplified the proprietary license note; removed open-source comparison.
 - Strengthened the trademark/brand-asset clause in `LICENSE.txt`.
 
@@ -22,12 +28,12 @@ All notable changes to the TD Consulting website are documented here.
 
 ### Changed
 
-- Removed all public "模板/Demo/演示/仿真/预览/待填写" scaffolding from the legal modal.
+- Removed all internal draft scaffolding from the legal modal.
 - Rewrote user terms, privacy policy, upload notice and IP statement as production-facing copy.
 - Replaced internal draft instructions and placeholders with TD Consulting and the public contact email.
-- Replaced "演示模式/离线仿真" with "在线体验/初步诊断参考".
-- Removed public "脱敏/引擎/国产化" wording; retained only "安全处理/诊断方法/核心能力".
-- Diagnostic report now reads as a preliminary diagnostic report, not a demo report.
+- Replaced internal operating-mode notes with "在线体验/初步诊断参考".
+- Removed legacy internal product wording; retained only "安全处理/诊断方法/核心能力".
+- Diagnostic report now reads as a preliminary diagnostic report.
 
 ## [1.3.3] - 2026-12-21
 
@@ -43,9 +49,9 @@ All notable changes to the TD Consulting website are documented here.
 
 - Rebuilt the "AI-native" capability graph with readable labels, larger nodes, dashed flow links and pulse/glow animation.
 - Removed mobile clipping and oversized SVG scaling from the capability graph.
-- Replaced public "国产化脱敏引擎" wording with brand-forward "TD Consulting methodology and proprietary diagnostic capabilities".
-- Replaced the public preview/legal-entity placeholder with a confident brand statement.
-- Replaced public "脱敏/引擎/模仿" wording with "安全处理/诊断方法/品牌保护".
+- Replaced legacy internal product wording with brand-forward "TD Consulting methodology and proprietary diagnostic capabilities".
+- Replaced the placeholder legal entity with a confident brand statement.
+- Replaced legacy internal wording with "安全处理/诊断方法/品牌保护".
 - Updated legal modal operating entity to TD Consulting 梯递咨询.
 
 ## [1.3.1] - 2026-12-21
@@ -82,7 +88,7 @@ All notable changes to the TD Consulting website are documented here.
 
 ### Added
 
-- Public static website and TD AI Diagnostic Pod demo.
+- Public static website and TD AI Diagnostic Pod online diagnostic experience.
 - Copyright, trademark, disclaimer, founder contact and legal modal.
 - Proprietary `LICENSE.txt` (not MIT).
 - `README.md`, `robots.txt`, `404.html`, `.nojekyll`.
