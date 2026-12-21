@@ -2,6 +2,17 @@
 
 All notable changes to the TD Consulting website are documented here.
 
+## [1.3.4] - 2026-12-21
+
+### Changed
+
+- Removed all public "模板/Demo/演示/仿真/预览/待填写" scaffolding from the legal modal.
+- Rewrote user terms, privacy policy, upload notice and IP statement as production-facing copy.
+- Replaced internal draft instructions and placeholders with TD Consulting and the public contact email.
+- Replaced "演示模式/离线仿真" with "在线体验/初步诊断参考".
+- Removed public "脱敏/引擎/国产化" wording; retained only "安全处理/诊断方法/核心能力".
+- Diagnostic report now reads as a preliminary diagnostic report, not a demo report.
+
 ## [1.3.3] - 2026-12-21
 
 ### Changed

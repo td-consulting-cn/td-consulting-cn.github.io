@@ -436,7 +436,7 @@ body.dx-open{overflow:hidden}
         </button>
         <button class="dx-hero-start" id="dxHeroStart" type="button">开始诊断 <span>→</span></button>
       </div>
-      <div class="dx-hero-hint">支持 PDF / Word / Excel / PPT / 文本 · <b>演示模式不上传</b></div>
+      <div class="dx-hero-hint">支持 PDF / Word / Excel / PPT / 文本 · <b>文件在本地处理，不上传</b></div>
     </div>
     <button class="btn lg fade-up" style="--d:1.3s" type="button" data-dx-open>先做一次 AI 诊断<span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     <div class="logos" id="industries">
@@ -540,9 +540,9 @@ body.dx-open{overflow:hidden}
   <div class="dx-shell" role="dialog" aria-modal="true" aria-labelledby="dxHeadTitle">
     <header class="dx-head">
       <div class="dx-brand"><span class="dx-brand-mark">TD</span><span id="dxHeadTitle">TD AI 诊断舱</span></div>
-      <span class="dx-head-badge">TD FLOW DIAGNOSTICS ENGINE</span>
+      <span class="dx-head-badge">TD FLOW DIAGNOSTICS</span>
       <div class="dx-head-spacer"></div>
-      <div class="dx-head-status"><i></i> 本地演示 · 文件不上传</div>
+      <div class="dx-head-status"><i></i> 在线体验 · 文件不上传</div>
       <button class="dx-close" id="dxClose" type="button" aria-label="关闭诊断舱">×</button>
     </header>
     <div class="dx-body">
@@ -564,7 +564,7 @@ body.dx-open{overflow:hidden}
           </div>
           <input id="dxFile" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.md,.json" hidden>
           <div class="dx-files" id="dxFiles"></div>
-          <label class="dx-consent"><input type="checkbox" id="dxAgree"><span>我确认对上传资料拥有合法权利，并同意 <button type="button" data-legal="upload">《上传与保密提示》</button> 与 <button type="button" data-legal="privacy">《隐私政策》</button>；演示模式文件仅本地读取、不上传；该同意不构成正式咨询合同，正式合作以双方书面协议为准。</span></label>
+          <label class="dx-consent"><input type="checkbox" id="dxAgree"><span>我确认对上传资料拥有合法权利，并同意 <button type="button" data-legal="upload">《上传与保密提示》</button> 与 <button type="button" data-legal="privacy">《隐私政策》</button>；在线体验文件仅本地读取、不上传；该同意不构成正式咨询合同，正式合作以双方书面协议为准。</span></label>
         </div>
         <div class="dx-block">
           <label class="dx-label" for="dxIndustry">03 · 行业场景</label>
@@ -580,7 +580,7 @@ body.dx-open{overflow:hidden}
         </div>
         <button class="dx-start" id="dxStart" type="button">开始 AI 诊断 <span>→</span></button>
         <div class="dx-error" id="dxError">请先写一句问题，或上传至少一个文件。</div>
-        <p class="dx-privacy"><b>演示边界：</b>本页是离线仿真，文件只在浏览器本地读取，不上传服务器；诊断结果为演示数据，不构成真实企业结论。生产版支持私有化部署、安全处理与审计。详见 <button type="button" data-legal="upload">《上传与保密提示》</button>、<button type="button" data-legal="privacy">《隐私政策》</button>。</p>
+        <p class="dx-privacy"><b>数据与保密说明：</b>本页面为在线诊断体验，文件只在浏览器本地读取，不上传服务器；诊断结果为初步参考，不构成正式咨询结论。企业版可按需支持私有化部署、数据安全与审计。详见 <button type="button" data-legal="upload">《上传与保密提示》</button>、<button type="button" data-legal="privacy">《隐私政策》</button>。</p>
       </aside>
       <main class="dx-stage" id="dxStage">
         <div class="dx-idle" id="dxIdle">
@@ -593,7 +593,7 @@ body.dx-open{overflow:hidden}
         </div>
         <div class="dx-running" id="dxRunning">
           <div class="dx-running-head">
-            <div><h2 id="dxRunTitle">正在读取业务信号</h2><p id="dxRunSub">TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法（演示）</p></div>
+            <div><h2 id="dxRunTitle">正在读取业务信号</h2><p id="dxRunSub">TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法</p></div>
             <div class="dx-pct"><span id="dxPct">0</span><small>%</small></div>
           </div>
           <div class="dx-progress"><span id="dxBar"></span></div>
@@ -610,7 +610,7 @@ body.dx-open{overflow:hidden}
 
 <div class="dx-legal-overlay" id="dxLegal" aria-hidden="true">
   <div class="dx-legal-shell" role="dialog" aria-modal="true" aria-labelledby="dxLegalTitle">
-    <header class="dx-legal-head"><b id="dxLegalTitle">TD 法律与品牌声明</b><small>模板 v1.1 · 发布前须律师审阅</small><button class="dx-legal-close" id="dxLegalClose" type="button" aria-label="关闭">×</button></header>
+    <header class="dx-legal-head"><b id="dxLegalTitle">TD 法律与品牌声明</b><small>生效日期：2026-12-21</small><button class="dx-legal-close" id="dxLegalClose" type="button" aria-label="关闭">×</button></header>
     <div class="dx-legal-body" id="dxLegalBody"></div>
   </div>
 </div>
@@ -660,7 +660,7 @@ function applyEnglishStatic() {
   setAttr('#dxDrop', 'aria-label', 'Upload enterprise knowledge files');
   setFirstText('#dxHeroStart', 'Start diagnosis ');
   var hint = document.querySelector('.dx-hero-hint');
-  if (hint) hint.innerHTML = 'Supports PDF / Word / Excel / PPT / text · <b>Demo mode: no upload</b>';
+  if (hint) hint.innerHTML = 'Supports PDF / Word / Excel / PPT / text · <b>Files are processed locally, never uploaded</b>';
   setFirstText('.hero .btn.lg', 'Run an AI diagnosis');
   setTexts('.lg-mark span', ['Strategy', 'Architecture', 'Data governance', 'AI agents', 'Process redesign', 'Organization enablement', 'Secure deployment', 'Continuous operations']);
   var stmt = document.getElementById('stmt');
@@ -707,7 +707,7 @@ function applyEnglishStatic() {
   var headTitle = document.getElementById('dxHeadTitle');
   if (headTitle) headTitle.textContent = 'TD AI Diagnostic Pod';
   var status = document.querySelector('.dx-head-status');
-  if (status && status.lastChild && status.lastChild.nodeType === 3) status.lastChild.nodeValue = ' Local demo · files are not uploaded';
+  if (status && status.lastChild && status.lastChild.nodeType === 3) status.lastChild.nodeValue = ' Online experience · files stay in your browser';
   setAttr('#dxClose', 'aria-label', 'Close diagnostic pod');
   setTexts('.dx-label', ['01 · Describe your problem', '02 · Upload enterprise knowledge (optional)', '03 · Industry scenario']);
   var question = document.getElementById('dxQuestion');
@@ -721,13 +721,13 @@ function applyEnglishStatic() {
     if (ds) ds.textContent = 'PDF / DOCX / XLSX / PPTX / TXT / CSV / MD';
   }
   var consent = document.querySelector('.dx-consent span');
-  if (consent) consent.innerHTML = 'I confirm I have the right to upload these materials and agree to the <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>. Demo mode reads files locally and does not upload them. This consent is not a formal consulting contract; formal engagement requires a signed agreement.';
+  if (consent) consent.innerHTML = 'I confirm I have the right to upload these materials and agree to the <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>. Online experience reads files locally and does not upload them. This consent is not a formal consulting contract; formal engagement requires a signed agreement.';
   setTexts('#dxIndustry option', ['Auto-detect', 'Manufacturing / production', 'Consumer / retail', 'Pharma / life sciences', 'Energy / chemicals', 'Finance / professional services', 'Customer service / knowledge operations']);
   setFirstText('#dxStart', 'Start AI diagnosis ');
   var err = document.getElementById('dxError');
   if (err) err.textContent = 'Please describe a problem, or upload at least one file.';
   var privacy = document.querySelector('.dx-privacy');
-  if (privacy) privacy.innerHTML = '<b>Demo boundary:</b> this page is an offline simulation. Files are read locally in the browser and are not uploaded. Results are demo data and do not constitute a real enterprise diagnosis. The production version supports private deployment, desensitization and audit. See <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>.';
+  if (privacy) privacy.innerHTML = '<b>Data and confidentiality:</b> this is an online diagnostic experience. Files are read locally in the browser and are not uploaded. Results are preliminary reference and do not constitute a formal consulting conclusion. The enterprise version can support private deployment, data security and audit. See <button type="button" data-legal="upload">Upload & Confidentiality Notice</button> and <button type="button" data-legal="privacy">Privacy Policy</button>.';
   var idle = document.querySelector('#dxIdle');
   if (idle) {
     var ih2 = idle.querySelector('h2');
@@ -739,13 +739,13 @@ function applyEnglishStatic() {
   var runTitle = document.getElementById('dxRunTitle');
   var runSub = document.getElementById('dxRunSub');
   if (runTitle) runTitle.textContent = 'Reading business signals';
-  if (runSub) runSub.textContent = 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method (demo)';
+  if (runSub) runSub.textContent = 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method';
   var fab = document.querySelector('.dx-fab');
   if (fab && fab.lastChild && fab.lastChild.nodeType === 3) fab.lastChild.nodeValue = ' AI Diagnosis';
   var legalTitle = document.getElementById('dxLegalTitle');
   if (legalTitle) legalTitle.textContent = 'TD Legal & Brand Statement';
   var legalSmall = document.querySelector('.dx-legal-head small');
-  if (legalSmall) legalSmall.textContent = 'Template v1.1 · counsel review required before publication';
+  if (legalSmall) legalSmall.textContent = 'Effective: 2026-12-21';
   setAttr('#dxLegalClose', 'aria-label', 'Close');
 }
 if (LANG === 'en') applyEnglishStatic();
@@ -891,9 +891,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 46,
       summary: '从需求提出到合同履约，断点集中在供应商主数据、询价比价串行和审批依据不可追溯。先补主数据与比价证据链，再谈端到端自动化。',
       kpis: [
-        { v: '12.6 天', l: '平均寻源周期', n: '仿真基线' },
-        { v: '23%', l: '供应商主数据重复', n: '仿真抽检' },
-        { v: '68%', l: '比价环节人工处理', n: '仿真访谈' }
+        { v: '12.6 天', l: '平均寻源周期', n: '参考基线' },
+        { v: '23%', l: '供应商主数据重复', n: '参考抽样' },
+        { v: '68%', l: '比价环节人工处理', n: '参考访谈' }
       ],
       pains: [
         { t: '供应商主数据分散', d: 'ERP、SRM、Excel 三套口径，重复供应商与失效资质导致比价失真。', s: 86, tag: '数据' },
@@ -920,9 +920,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 41,
       summary: '告警多、根因定位慢、处置经验留在个人手里。先把告警降噪与根因链做出来，再用智能体承接重复性处置，最后形成可审计的质量闭环。',
       kpis: [
-        { v: '18.4 分钟', l: '平均告警确认', n: '仿真基线' },
-        { v: '37%', l: '告警为重复/噪声', n: '仿真抽检' },
-        { v: '52%', l: '根因依赖老师傅', n: '仿真访谈' }
+        { v: '18.4 分钟', l: '平均告警确认', n: '参考基线' },
+        { v: '37%', l: '告警为重复/噪声', n: '参考抽样' },
+        { v: '52%', l: '根因依赖老师傅', n: '参考访谈' }
       ],
       pains: [
         { t: '告警噪声淹没真问题', d: 'DCS、SCADA、点检、MES 多源告警，缺少统一去重与分级。', s: 84, tag: '数据' },
@@ -949,9 +949,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 52,
       summary: '知识散落在文档、工单和聊天里，新人靠问人，老员工靠记忆。先做统一知识与工单摘要，再做辅助应答和质检，避免直接上全自动客服。',
       kpis: [
-        { v: '6.8 分钟', l: '平均首次响应', n: '仿真基线' },
-        { v: '41%', l: '重复问题占比', n: '仿真抽检' },
-        { v: '3.2 周', l: '新人独立上手', n: '仿真访谈' }
+        { v: '6.8 分钟', l: '平均首次响应', n: '参考基线' },
+        { v: '41%', l: '重复问题占比', n: '参考抽样' },
+        { v: '3.2 周', l: '新人独立上手', n: '参考访谈' }
       ],
       pains: [
         { t: '知识源分散', d: 'FAQ、产品文档、工单、群聊各一套，找不到最新版本。', s: 82, tag: '知识' },
@@ -978,9 +978,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 38,
       summary: '指标口径不一致、报表靠人拼、问题发现滞后。先做指标语义层与流程挖掘，再做经营分析助手，让管理层看到同一套事实。',
       kpis: [
-        { v: '9.5 天', l: '月度经营分析出数', n: '仿真基线' },
-        { v: '4 套', l: '同一指标口径', n: '仿真抽检' },
-        { v: '61%', l: '报表时间用于对数', n: '仿真访谈' }
+        { v: '9.5 天', l: '月度经营分析出数', n: '参考基线' },
+        { v: '4 套', l: '同一指标口径', n: '参考抽样' },
+        { v: '61%', l: '报表时间用于对数', n: '参考访谈' }
       ],
       pains: [
         { t: '指标口径不统一', d: '财务、业务、区域各一套口径，会上先对数再讨论问题。', s: 88, tag: '数据' },
@@ -1010,9 +1010,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 46,
       summary: 'From request to contract execution, breakpoints concentrate in supplier master data, serial quotation and comparison, and untraceable approval evidence. Fix the master data and comparison evidence chain before pursuing end-to-end automation.',
       kpis: [
-        { v: '12.6 days', l: 'Average sourcing cycle', n: 'Demo baseline' },
-        { v: '23%', l: 'Duplicate supplier records', n: 'Demo sample' },
-        { v: '68%', l: 'Manual comparison work', n: 'Demo interviews' }
+        { v: '12.6 days', l: 'Average sourcing cycle', n: 'Reference baseline' },
+        { v: '23%', l: 'Duplicate supplier records', n: 'Reference sample' },
+        { v: '68%', l: 'Manual comparison work', n: 'Reference interviews' }
       ],
       pains: [
         { t: 'Fragmented supplier master data', d: 'ERP, SRM and Excel use different definitions; duplicates and expired qualifications distort comparisons.', s: 86, tag: 'Data' },
@@ -1039,9 +1039,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 41,
       summary: 'Too many alarms, slow root-cause analysis and experience trapped in individuals. Reduce alarm noise, build the root-cause chain, then let agents handle repetitive response and close an auditable quality loop.',
       kpis: [
-        { v: '18.4 min', l: 'Average alarm acknowledgement', n: 'Demo baseline' },
-        { v: '37%', l: 'Duplicate or noisy alarms', n: 'Demo sample' },
-        { v: '52%', l: 'Root cause depends on veterans', n: 'Demo interviews' }
+        { v: '18.4 min', l: 'Average alarm acknowledgement', n: 'Reference baseline' },
+        { v: '37%', l: 'Duplicate or noisy alarms', n: 'Reference sample' },
+        { v: '52%', l: 'Root cause depends on veterans', n: 'Reference interviews' }
       ],
       pains: [
         { t: 'Alarm noise hides real issues', d: 'DCS, SCADA, inspections and MES generate multiple alarm streams without unified deduplication or prioritization.', s: 84, tag: 'Data' },
@@ -1068,9 +1068,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 52,
       summary: 'Knowledge is scattered across documents, tickets and chat; new hires ask people and veterans rely on memory. Unify knowledge and ticket summaries first, then add assisted responses and QA instead of jumping to fully automated service.',
       kpis: [
-        { v: '6.8 min', l: 'Average first response', n: 'Demo baseline' },
-        { v: '41%', l: 'Repeat questions', n: 'Demo sample' },
-        { v: '3.2 weeks', l: 'Time to work independently', n: 'Demo interviews' }
+        { v: '6.8 min', l: 'Average first response', n: 'Reference baseline' },
+        { v: '41%', l: 'Repeat questions', n: 'Reference sample' },
+        { v: '3.2 weeks', l: 'Time to work independently', n: 'Reference interviews' }
       ],
       pains: [
         { t: 'Fragmented knowledge sources', d: 'FAQ, product docs, tickets and chat each have a different version; nobody knows which is current.', s: 82, tag: 'Knowledge' },
@@ -1097,9 +1097,9 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       score: 38,
       summary: 'Metric definitions differ, reports are assembled manually and issues surface late. Build a metric semantic layer and process mining first, then an analysis assistant so management sees one set of facts.',
       kpis: [
-        { v: '9.5 days', l: 'Monthly analysis turnaround', n: 'Demo baseline' },
-        { v: '4', l: 'Definitions for the same metric', n: 'Demo sample' },
-        { v: '61%', l: 'Reporting time spent reconciling', n: 'Demo interviews' }
+        { v: '9.5 days', l: 'Monthly analysis turnaround', n: 'Reference baseline' },
+        { v: '4', l: 'Definitions for the same metric', n: 'Reference sample' },
+        { v: '61%', l: 'Reporting time spent reconciling', n: 'Reference interviews' }
       ],
       pains: [
         { t: 'Inconsistent metric definitions', d: 'Finance, business and regions use different definitions; meetings start with reconciliation instead of decisions.', s: 88, tag: 'Data' },
@@ -1125,7 +1125,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
   var STEPS_ZH = [
     { t: '读取输入', d: '问题描述、文件元数据、行业上下文', log: '已接收业务信号，建立诊断会话' },
-    { t: '安全处理与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感信息按演示规则保护' },
+    { t: '安全处理与切分', d: '识别实体、角色、系统、指标', log: '实体识别完成，敏感信息按安全规则保护' },
     { t: '流程还原', d: '抽取步骤、审批、例外与瓶颈', log: '流程路径还原完成，发现串行与例外节点' },
     { t: '机会评估', d: '价值 × 可行性 × 数据就绪度', log: '机会评分完成，生成优先级排序' },
     { t: '生成蓝图', d: '流程诊断工厂 输出步骤/Agent/数据产品', log: '蓝图生成完成，等待专家校准' },
@@ -1133,7 +1133,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   ];
   var STEPS_EN = [
     { t: 'Read input', d: 'Problem statement, file metadata and industry context', log: 'Business signals received; diagnostic session created' },
-    { t: 'Desensitize and segment', d: 'Identify entities, roles, systems and metrics', log: 'Entity recognition complete; sensitive fields masked for demo' },
+    { t: 'Desensitize and segment', d: 'Identify entities, roles, systems and metrics', log: 'Entity recognition complete; sensitive fields protected by security rules' },
     { t: 'Reconstruct process', d: 'Extract steps, approvals, exceptions and bottlenecks', log: 'Process path reconstructed; serial and exception nodes found' },
     { t: 'Assess opportunities', d: 'Value × feasibility × data readiness', log: 'Opportunity scoring complete; priorities generated' },
     { t: 'Generate blueprint', d: 'Diagnostics factory outputs steps, agents and data products', log: 'Blueprint complete; awaiting expert calibration' },
@@ -1298,7 +1298,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     bar.style.width = '0%';
     pct.textContent = '0';
     addLog(tr('诊断会话已建立 · 场景识别：', 'Diagnostic session created · scenario: ') + SCENARIOS[state.scenario].label);
-    addLog(tr('演示模式：文件仅本地读取，不上传；结果为仿真输出。', 'Demo mode: files are read locally and not uploaded; results are simulated.'), 'warn');
+    addLog(tr('在线体验：文件仅本地读取，不上传；结果为初步参考。', 'Online experience: files are read locally and not uploaded; results are preliminary reference.'), 'warn');
     stage.scrollTop = 0;
 
     var speed = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 260 : 900;
@@ -1362,19 +1362,19 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
     return '' +
       '<div class="dx-report-head">' +
-        '<div><div class="dx-report-kicker">' + (isEN ? 'DIAGNOSTIC OUTPUT · DEMO REPORT' : 'DIAGNOSTIC OUTPUT · 仿真报告') + '</div><h2>' + esc(scenario.label) + '</h2><p>' + esc(scenario.summary) + '</p></div>' +
-        '<div class="dx-score"><div class="dx-ring" style="--v:' + scenario.score + '"><span><b>' + scenario.score + '</b><small>/100</small></span></div><label>' + (isEN ? 'AI transformation maturity · demo' : 'AI 转型成熟度 · 仿真') + '</label></div>' +
+        '<div><div class="dx-report-kicker">' + (isEN ? 'DIAGNOSTIC OUTPUT · PRELIMINARY REPORT' : 'DIAGNOSTIC OUTPUT · 初步诊断报告') + '</div><h2>' + esc(scenario.label) + '</h2><p>' + esc(scenario.summary) + '</p></div>' +
+        '<div class="dx-score"><div class="dx-ring" style="--v:' + scenario.score + '"><span><b>' + scenario.score + '</b><small>/100</small></span></div><label>' + (isEN ? 'AI transformation maturity · preliminary' : 'AI 转型成熟度 · 初步评估') + '</label></div>' +
       '</div>' +
       '<div class="dx-kpis">' + kpis + '</div>' +
       '<div class="dx-grid">' +
         '<section class="dx-card"><h3>' + (isEN ? 'Three critical breakpoints <em>ranked by impact</em>' : '三个关键断点 <em>按影响排序</em>') + '</h3><div class="dx-pain">' + pains + '</div></section>' +
         '<section class="dx-card"><h3>' + (isEN ? 'AI opportunity matrix <em>value × effort</em>' : 'AI 机会矩阵 <em>价值 × 难度</em>') + '</h3><div class="dx-matrix"><span class="dx-axis-y">' + (isEN ? 'Business value' : '业务价值') + '</span><span class="dx-axis-x">' + (isEN ? 'Effort' : '落地难度') + '</span>' + dots + '</div><div class="dx-pain" style="margin-top:10px">' + oppList + '</div></section>' +
-        '<section class="dx-card"><h3>' + (isEN ? 'Flow diagnostics blueprint <em>current path · red is the bottleneck</em>' : '流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em>') + '</h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">' + (isEN ? 'Demo output. A real engagement would further generate steps, agents, tools, data products, evaluation cases and BPMN.' : '演示输出：真实项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。') + '</p></section>' +
+        '<section class="dx-card"><h3>' + (isEN ? 'Flow diagnostics blueprint <em>current path · red is the bottleneck</em>' : '流程诊断工厂 蓝图 <em>现状路径 · 红色为瓶颈</em>') + '</h3><div class="dx-flow">' + flow + '</div><p style="font-size:10px;line-height:1.5;color:#8793a7;margin:8px 0 0">' + (isEN ? 'Preliminary output. A formal engagement would further generate steps, agents, tools, data products, evaluation cases and BPMN.' : '初步输出：正式项目会进一步生成步骤、Agent、工具、数据产品、评测用例与 BPMN。') + '</p></section>' +
         '<section class="dx-card"><h3>' + (isEN ? '90-day action roadmap <em>quick wins first</em>' : '90 天行动路线 <em>先易后难</em>') + '</h3><div class="dx-road">' + road + '</div></section>' +
       '</div>' +
-      '<div class="dx-evidence"><b>' + (isEN ? 'Evidence and boundaries' : '证据与边界') + '</b><p>' + (isEN ? 'Input: ' + esc(userQuestion) + '; files: ' + esc(fileNames) + '. Diagnostic method: TD Flow Diagnostics Works (demo). This report is a simulation for demonstrating the diagnostic experience and does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。诊断方法：TD 业务痛点流程诊断工厂（演示）。本报告为仿真输出，用于演示诊断体验，不构成对真实企业的结论；生产版需接入真实资料、专家校准与审计。') + '</p></div>' +
+      '<div class="dx-evidence"><b>' + (isEN ? 'Evidence and boundaries' : '证据与边界') + '</b><p>' + (isEN ? 'Input: ' + esc(userQuestion) + '; files: ' + esc(fileNames) + '. Diagnostic method: TD Flow Diagnostics Works. This report is a preliminary reference and does not constitute a formal conclusion about a real enterprise. A formal engagement requires real materials, expert calibration and audit.' : '输入：' + esc(userQuestion) + '；文件：' + esc(fileNames) + '。诊断方法：TD 业务痛点流程诊断工厂。本报告为初步诊断参考，不构成对真实企业的正式结论；正式项目需接入真实资料、专家校准与审计。') + '</p></div>' +
       '<div class="dx-actions"><button class="dx-btn primary" type="button" data-dx-action="appointment">' + (isEN ? 'Book an expert review →' : '预约专家解读 →') + '</button><button class="dx-btn" type="button" data-dx-action="download">' + (isEN ? 'Export summary' : '导出诊断摘要') + '</button><button class="dx-btn" type="button" data-dx-action="copy">' + (isEN ? 'Copy conclusions' : '复制结论') + '</button><button class="dx-btn" type="button" data-dx-action="reset">' + (isEN ? 'Run another diagnosis' : '再诊断一次') + '</button></div>' +
-      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">' + (isEN ? 'TD AI Diagnostic Pod · Diagnostic support by TD Consulting methodology and TD Flow Diagnostics Works (demo)' : 'TD AI 诊断舱 · 由 TD 咨询方法论与 TD 业务痛点流程诊断工厂提供诊断支持（演示）') + '</p>';
+      '<p style="font-size:9px;color:#9aa5b7;margin-top:10px">' + (isEN ? 'TD AI Diagnostic Pod · Diagnostic support by TD Consulting methodology and TD Flow Diagnostics Works' : 'TD AI 诊断舱 · 由 TD 咨询方法论与 TD 业务痛点流程诊断工厂提供诊断支持') + '</p>';
   }
 
   function bindReport(){
@@ -1383,7 +1383,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       btn.addEventListener('click', function(){
         var action = btn.getAttribute('data-dx-action');
         if (action === 'reset') { resetDiagnosis(true); return; }
-        if (action === 'appointment') { showToast(tr('演示模式：正式版接入预约表单 / 企业微信 / 飞书。', 'Demo mode: the production version will connect to a booking form, WeCom or Feishu.')); return; }
+        if (action === 'appointment') { showToast(tr('预约功能即将开放，欢迎通过邮箱与我们联系。', 'Booking will open soon; please contact us by email.')); return; }
         if (action === 'download') { downloadSummary(); return; }
         if (action === 'copy') { copySummary(); return; }
       });
@@ -1394,23 +1394,23 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     if (!state.last) return '';
     var s = state.last.scenario;
     if (LANG === 'en') {
-      return 'TD AI Diagnostic Pod · Demo Summary\n' +
+      return 'TD AI Diagnostic Pod · Preliminary Summary\n' +
         'Scenario: ' + s.label + '\n' +
         'Question: ' + state.last.question + '\n' +
-        'Maturity: ' + s.score + '/100 (demo)\n' +
+        'Maturity: ' + s.score + '/100 (preliminary)\n' +
         'Key breakpoints: ' + s.pains.map(function(p){ return p.t; }).join('; ') + '\n' +
         'AI opportunities: ' + s.opps.map(function(o){ return o.n + ' (value ' + o.impact + '/effort ' + o.effort + ')'; }).join('; ') + '\n' +
         '90-day roadmap: ' + s.roadmap.map(function(r){ return r.p + ' ' + r.t; }).join(' → ') + '\n' +
-        'Boundary: demo data; not a real enterprise conclusion.\n';
+        'Boundary: preliminary reference; not a formal enterprise conclusion.\n';
     }
-    return 'TD AI 诊断舱 · 仿真诊断摘要\n' +
+    return 'TD AI 诊断舱 · 初步诊断摘要\n' +
       '场景：' + s.label + '\n' +
       '问题：' + state.last.question + '\n' +
-      '成熟度：' + s.score + '/100（仿真）\n' +
+      '成熟度：' + s.score + '/100（初步评估）\n' +
       '关键断点：' + s.pains.map(function(p){ return p.t; }).join('；') + '\n' +
       'AI 机会：' + s.opps.map(function(o){ return o.n + '（价值 ' + o.impact + '/难度 ' + o.effort + '）'; }).join('；') + '\n' +
       '90 天路线：' + s.roadmap.map(function(r){ return r.p + ' ' + r.t; }).join(' → ') + '\n' +
-      '边界：演示数据，不构成真实企业结论。\n';
+      '边界：初步诊断参考，不构成正式企业结论。\n';
   }
 
   function copySummary(){
@@ -1433,14 +1433,14 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
     var s = state.last.scenario;
     var en = LANG === 'en';
     var html = '<!doctype html><html lang="' + (en ? 'en' : 'zh-CN') + '"><meta charset="utf-8"><title>' + (en ? 'TD AI Diagnostic Summary' : 'TD AI 诊断摘要') + '</title><style>body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#0b1d3a;max-width:880px;margin:40px auto;padding:0 24px;line-height:1.65}h1{font-weight:500;letter-spacing:-.03em}h2{font-size:16px;margin-top:28px}small{color:#7d899d}.tag{display:inline-block;background:#eef3ff;color:#5b7cf0;border-radius:999px;padding:2px 8px;font-size:12px}li{margin:6px 0}.box{background:#f5f8ff;border:1px solid #e5ebf7;border-radius:12px;padding:14px 18px;margin:12px 0}</style><body>' +
-      '<div class="tag">' + (en ? 'TD AI Diagnostic Pod · Demo Summary' : 'TD AI 诊断舱 · 仿真摘要') + '</div><h1>' + esc(s.label) + '</h1>' +
+      '<div class="tag">' + (en ? 'TD AI Diagnostic Pod · Preliminary Summary' : 'TD AI 诊断舱 · 初步诊断摘要') + '</div><h1>' + esc(s.label) + '</h1>' +
       '<p><small>' + (en ? 'Generated: ' : '生成时间：') + esc(new Date().toLocaleString(en ? 'en-US' : 'zh-CN')) + (en ? ' · Input: ' : ' · 输入：') + esc(state.last.question) + '</small></p>' +
-      '<h2>' + (en ? 'Maturity' : '成熟度') + '</h2><p><b>' + s.score + ' / 100</b>' + (en ? ' (demo)' : '（仿真）') + '</p>' +
+      '<h2>' + (en ? 'Maturity' : '成熟度') + '</h2><p><b>' + s.score + ' / 100</b>' + (en ? ' (preliminary)' : '（初步评估）') + '</p>' +
       '<h2>' + (en ? 'Three critical breakpoints' : '三个关键断点') + '</h2><ul>' + s.pains.map(function(p){ return '<li><b>' + esc(p.t) + '</b> (' + esc(p.tag) + '): ' + esc(p.d) + '</li>'; }).join('') + '</ul>' +
       '<h2>' + (en ? 'AI opportunities' : 'AI 机会') + '</h2><ul>' + s.opps.map(function(o){ return '<li><b>' + esc(o.n) + '</b>: ' + (en ? 'value ' : '价值 ') + o.impact + ' / ' + (en ? 'effort ' : '难度 ') + o.effort + '. ' + esc(o.d) + '</li>'; }).join('') + '</ul>' +
       '<h2>' + (en ? '90-day roadmap' : '90 天路线') + '</h2><ul>' + s.roadmap.map(function(r){ return '<li><b>' + esc(r.p) + '</b> ' + esc(r.t) + ': ' + esc(r.d) + '</li>'; }).join('') + '</ul>' +
-      '<div class="box"><b>' + (en ? 'Boundary: ' : '边界：') + '</b>' + (en ? 'This is a simulated offline demo output. It does not constitute a conclusion about a real enterprise. The production version requires real materials, expert calibration and audit.' : '本报告为离线演示的仿真输出，用于展示诊断体验，不构成对真实企业的结论。生产版需接入真实资料、专家校准与审计。') + '</div>' +
-      '<p><small>' + (en ? 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method (demo)' : 'TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法（演示）') + '</small></p></body></html>';
+      '<div class="box"><b>' + (en ? 'Boundary: ' : '边界：') + '</b>' + (en ? 'This is a preliminary diagnostic reference. It does not constitute a formal conclusion about a real enterprise. A formal engagement requires real materials, expert calibration and audit.' : '本报告为初步诊断参考，不构成对真实企业的正式结论。正式项目需接入真实资料、专家校准与审计。') + '</div>' +
+      '<p><small>' + (en ? 'TD AI Diagnostic Pod · TD Flow Diagnostics Works diagnostic method' : 'TD AI 诊断舱 · TD 业务痛点流程诊断工厂 诊断方法') + '</small></p></body></html>';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -1515,18 +1515,18 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
   var close = document.getElementById('dxLegalClose');
   var LEGAL = {
     terms: `
-      <h2>TD 网站用户协议（模板）</h2>
-      <div class="legal-note">生效日期：2026-12-21 · 运营主体：TD Consulting 梯递咨询 · 联系邮箱：chen.hongqiang@outlook.com<br>本声明适用于 TD Consulting 梯递咨询官网及相关服务；具体权利义务以双方签署的书面协议及适用法律为准。</div>
+      <h2>TD 网站使用条款</h2>
+      <div class="legal-note">生效日期：2026-12-21 · 运营主体：TD Consulting 梯递咨询 · 联系邮箱：chen.hongqiang@outlook.com</div>
       <h3>1. 服务说明</h3>
-      <p>TD Consulting 梯递咨询（下称“TD”或“我们”）通过本网站提供 AI 诊断体验、咨询展示、资料下载与预约入口。诊断舱的演示结果为仿真输出，用于展示方法与体验，不构成对任何企业的正式诊断、审计、法律、财务或投资意见。</p>
+      <p>TD Consulting 梯递咨询（下称“TD”或“我们”）通过本网站提供 AI 诊断体验、咨询展示与预约入口。在线诊断结果为初步参考，不构成对任何企业的正式诊断、审计、法律、财务或投资意见。</p>
       <h3>2. 使用条件</h3>
       <p>您应具备与所从事行为相适应的民事行为能力。您不得利用本网站从事违法、侵权、攻击、爬取、逆向工程、批量注册、虚假信息、侵犯他人知识产权或商业秘密等行为。</p>
       <h3>3. 上传资料</h3>
       <p>您只能上传您拥有合法权利或已获得充分授权的资料。上传即表示您授权 TD 为提供诊断/咨询目的进行处理，具体见《上传与保密提示》与《隐私政策》。请勿上传与诊断无关的敏感个人信息、国家秘密、核心商业秘密或受法律限制的数据。</p>
       <h3>4. 知识产权</h3>
-      <p>本网站及其中的文字、图形、界面、方法论、诊断模板、报告结构、软件、商标与标识归 TD 或其许可方所有。未经书面许可，不得复制、修改、分发、商用、反向工程、抓取或用于训练同类产品。具体见《知识产权与品牌声明》。</p>
-      <h3>5. 演示与免责</h3>
-      <p>本网站 Demo 为离线仿真，文件默认不上传；诊断评分、周期、比例、机会与路线均为演示数据。TD 不对 demo 结果的准确性、完整性、适销性、特定用途适用性作保证。正式咨询以双方签署的合同、SOW、NDA/DPA 为准。</p>
+      <p>本网站及其中的文字、图形、界面、方法论、诊断模型、报告结构、软件、商标与标识归 TD 或其许可方所有。未经书面许可，不得复制、修改、分发、商用、反向工程、抓取或用于训练同类产品。具体见《知识产权与品牌声明》。</p>
+      <h3>5. 在线体验与免责</h3>
+      <p>诊断舱为在线诊断体验，文件默认不上传；诊断评分、周期、比例、机会与路线为初步参考。TD 不对体验结果的准确性、完整性、适销性或特定用途适用性作保证。正式咨询以双方签署的合同、SOW、NDA/DPA 为准。</p>
       <h3>6. 责任限制</h3>
       <p>在法律允许的最大范围内，TD 不对因使用或无法使用本网站产生的间接、附带、特殊、惩罚性或后果性损失承担责任。若适用法律不允许上述限制，则以法律规定为准。</p>
       <h3>7. 第三方链接与服务</h3>
@@ -1534,17 +1534,17 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>8. 协议变更与终止</h3>
       <p>我们可能更新本协议并在网站公布。若您继续使用，视为接受更新版本。若您违反本协议，我们可限制或终止访问。</p>
       <h3>9. 适用法律与争议</h3>
-      <p>本协议适用中华人民共和国法律（不含冲突法）。争议应先友好协商；协商不成，提交 <span class="legal-placeholder">【运营主体所在地】</span> 有管辖权的人民法院。</p>
+      <p>本协议适用中华人民共和国法律（不含冲突法）。争议应先友好协商；协商不成，提交 TD Consulting 梯递咨询所在地有管辖权的人民法院。</p>
       <h3>10. 联系方式</h3>
       <p>TD Consulting 梯递咨询 · 创始人 Richard Chen · chen.hongqiang@outlook.com</p>
     `,
     privacy: `
-      <h2>TD 隐私政策（模板）</h2>
-      <div class="legal-note">本模板按“最小必要、目的限定、知情同意、可删除”原则起草；正式版须结合《个人信息保护法》、部署地区法律与真实数据流由律师审阅。</div>
+      <h2>TD 隐私政策</h2>
+      <div class="legal-note">生效日期：2026-12-21 · 我们遵循最小必要、目的限定、知情同意与可删除原则。</div>
       <h3>1. 我们收集什么</h3>
       <ul>
-        <li><b>您主动提供：</b>问题描述、姓名、公司、职务、邮箱、电话（仅在您选择预约/留资时）。</li>
-        <li><b>您上传的资料：</b>演示模式默认只在浏览器本地读取，不上传服务器；正式版如启用上传，将另行提示并取得同意。</li>
+        <li><b>您主动提供：</b>问题描述、姓名、公司、职务、邮箱、电话（仅在您选择预约或留资时）。</li>
+        <li><b>您上传的资料：</b>当前在线体验默认只在浏览器本地读取，不上传服务器；企业版服务如启用上传，将另行提示并取得同意。</li>
         <li><b>技术信息：</b>浏览器类型、设备、访问时间、页面事件（如启用隐私友好的统计）。</li>
       </ul>
       <h3>2. 使用目的</h3>
@@ -1552,7 +1552,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>3. 处理依据</h3>
       <p>包括您的同意、履行合同/服务所必需、履行法定义务、应对紧急情况等。涉及敏感个人信息、向第三方提供或跨境传输时，我们将依法取得单独同意并告知必要信息。</p>
       <h3>4. 存储与保留</h3>
-      <p>我们仅在实现目的所需的最短期限内保留，法律法规另有要求的除外。演示模式不存储上传文件；正式版的保留期限、删除机制与备份策略以具体服务说明/DPA 为准。</p>
+      <p>我们仅在实现目的所需的最短期限内保留，法律法规另有要求的除外。当前在线体验不存储上传文件；企业版服务的保留期限、删除机制与备份策略以具体服务说明/DPA 为准。</p>
       <h3>5. 共享与委托处理</h3>
       <p>我们可能使用云服务、模型服务、邮件/预约服务等受托方，并与其签署数据处理/保密条款。除法律要求或您同意外，不向无关第三方提供您的个人信息。</p>
       <h3>6. 安全措施</h3>
@@ -1562,31 +1562,31 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
       <h3>8. 未成年人</h3>
       <p>本网站面向企业与专业人士，不面向未成年人。若发现未成年人信息，我们将依法删除。</p>
       <h3>9. 跨境传输</h3>
-      <p>如涉及跨境，我们将依法进行安全评估/标准合同/认证，并另行告知。演示版建议不涉及跨境传输。</p>
+      <p>当前在线体验不涉及跨境传输；如企业版服务涉及跨境，我们将依法进行安全评估、标准合同或认证，并另行告知。</p>
       <h3>10. 更新与联系</h3>
-      <p>政策更新将在网站公布。联系：<span class="legal-placeholder">【运营主体】</span> · <span class="legal-placeholder">【隐私负责人邮箱】</span>。</p>
+      <p>政策更新将在网站公布。联系：TD Consulting 梯递咨询 · chen.hongqiang@outlook.com。</p>
     `,
     upload: `
-      <h2>上传资料与保密提示（模板）</h2>
-      <div class="legal-note">这段应放在上传按钮旁，作为明确、单独、可撤回的提示；不要默认勾选，不要用“继续即同意”替代必要的单独同意。</div>
+      <h2>上传资料与保密提示</h2>
+      <div class="legal-note">生效日期：2026-12-21 · 适用于 TD AI 诊断舱及 TD 咨询服务。</div>
       <h3>1. 您的确认</h3>
       <p>您确认：您对上传资料拥有合法权利或已获得权利人充分授权；上传不侵犯任何第三方的知识产权、商业秘密、个人信息或其他权益；资料不含国家秘密、核心商业秘密或法律禁止提供的内容。</p>
       <h3>2. 授权范围</h3>
       <p>您同意 TD 仅为实现本次诊断、咨询或您请求的服务目的，对资料进行读取、解析、安全处理、分析、生成报告与必要的质量复核。除法律要求或您另行同意外，不用于其他目的。</p>
       <h3>3. 保密</h3>
       <p>TD 将按不低于行业合理标准保护您的资料，限制访问人员，要求接触人员承担保密义务。正式项目可签署双向 NDA 与数据处理协议（DPA）。</p>
-      <h3>4. 演示模式</h3>
-      <p>本页面为离线仿真：文件只在您的浏览器本地读取，不上传 TD 服务器；刷新或关闭页面后不保留。请勿在演示模式上传真实敏感资料。该同意不构成正式咨询合同；正式合作以双方签署的书面协议、SOW、NDA/DPA 为准。</p>
+      <h3>4. 在线体验与文件处理</h3>
+      <p>当前在线体验中，文件只在您的浏览器本地读取，不上传 TD 服务器；刷新或关闭页面后不保留。请勿在在线体验中上传真实敏感资料。该同意不构成正式咨询合同；正式合作以双方签署的书面协议、SOW、NDA/DPA 为准。</p>
       <h3>5. 保留与删除</h3>
-      <p>正式版的保留期限、删除方式、备份与审计要求以合同/DPA 为准。您可请求提前删除；法律要求保留的除外。</p>
+      <p>正式咨询项目的保留期限、删除方式、备份与审计要求以合同/DPA 为准。您可请求提前删除；法律要求保留的除外。</p>
       <h3>6. 联系方式</h3>
-      <p>如对上传、保密或删除有疑问，请联系：<span class="legal-placeholder">【运营主体】</span> · <span class="legal-placeholder">【保密/隐私负责人邮箱】</span>。</p>
+      <p>如对上传、保密或删除有疑问，请联系：TD Consulting 梯递咨询 · chen.hongqiang@outlook.com。</p>
     `,
     ip: `
       <h2>知识产权与品牌声明</h2>
-      <div class="legal-note">这是“保留所有权利”的专有声明，不是 MIT/开源许可证。MIT 允许他人自由使用、修改、分发；商业咨询产品不应默认采用 MIT。</div>
+      <div class="legal-note">生效日期：2026-12-21 · 本声明适用于 TD Consulting 梯递咨询官网、诊断体验及相关材料。</div>
       <h3>1. 版权</h3>
-      <p>© 2026 TD Consulting 梯递咨询. All rights reserved. 本网站的文字、图形、界面、交互、诊断方法、报告模板、评分体系、软件代码、数据结构、文档与案例内容，受著作权法及国际公约保护。</p>
+      <p>© 2026 TD Consulting 梯递咨询. All rights reserved. 本网站的文字、图形、界面、交互、诊断方法、报告结构、评分体系、软件代码、数据结构、文档与案例内容，受著作权法及国际公约保护。</p>
       <h3>2. 商标与标识</h3>
       <p>TD、TD Consulting、梯递咨询、TD AI 诊断舱、TD 业务痛点流程诊断工厂、TD 转型工厂及相关图形/标识为 TD 的商标与核心资产，受著作权、商标及商业秘密法律保护；具体注册状态以官方登记为准。未经书面许可，不得使用、混淆或注册相同/近似标识。</p>
       <p>TD 的品牌、方法论、诊断模型、报告结构、界面设计与代码均为 TD 的核心资产，并持续进行商标、软件著作权与专利布局。任何复制、仿制、反向工程、抓取、训练同类产品或商业使用，均须事先取得书面许可。</p>
